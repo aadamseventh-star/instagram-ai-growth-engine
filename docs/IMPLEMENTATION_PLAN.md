@@ -28,7 +28,7 @@ Legend: ✅ done · 🔜 next · ⏳ later
 
 ---
 
-## Stage 2 — Backend, database, dashboard shell 🔜
+## Stage 2 — Backend, database, dashboard shell ✅
 
 - Docker Compose: postgres, redis, api, worker-default, worker-video, beat, frontend, caddy
 - SQLAlchemy 2 models for every table in ARCHITECTURE §6; Alembic initial migration
@@ -43,7 +43,24 @@ Legend: ✅ done · 🔜 next · ⏳ later
 restarts and appear in the audit log.
 **Credentials needed:** none (local). A domain name if deploying publicly.
 
-## Stage 3 — HasData research integration ⏳
+**Result (2026-12-08):**
+- 94 Python tests pass (unit, plus integration against real Postgres 16 and Redis 7). Ruff, mypy (strict) and
+  `alembic check` are clean; the frontend passes lint, tsc and `next build`.
+- `docker compose up`: all 9 services start and the API is healthy behind Caddy. The beat → worker →
+  `scheduler.tick` loop runs every minute.
+- The Playwright smoke test passed through Caddy: login, all 12 pages, emergency stop and release, no console
+  errors.
+- The kill switch, mode, settings and session survived `docker compose restart`, and the audit log records each
+  change.
+
+Known gaps:
+- In the build sandbox the Debian mirror is blocked by network policy. There the backend image was built
+  without the FFmpeg layer; the committed Dockerfile installs it, and the CI `docker` job builds it unmodified.
+  FFmpeg is first used in Stage 5.
+- The dashboard's TypeScript types are written by hand rather than generated from OpenAPI.
+- Video download from the dashboard arrives with storage in Stage 5.
+
+## Stage 3 — HasData research integration 🔜
 
 - MCP client to HasData Instagram MCP; runtime tool discovery; adapter + response normalisers
 - Research cache, credit budget, seed accounts/hashtags per pillar (dashboard-editable)

@@ -4,9 +4,9 @@ A self-hosted platform that researches, scripts, produces, quality-checks, publi
 original Instagram Reels across five content pillars, with a web dashboard, hard budget limits and an
 emergency stop.
 
-> **Status: Stage 1 of 10 is complete.** The architecture, plan, policies and a tested safety core exist.
-> Nothing connects to Instagram, HasData, Anthropic or any generation provider yet, and this is **not**
-> production-ready. Progress is tracked in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
+> **Status: Stages 1–2 of 10 are complete.** The database, API, owner controls, scheduler skeleton and the
+> 12-page dashboard run with Docker Compose. Nothing connects to Instagram, HasData, Anthropic or any
+> generation provider yet, and this is **not** production-ready. Progress is tracked in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
 
 ## Documents
 
@@ -26,12 +26,25 @@ explicit owner activation. Before every Instagram write, `publishing/policy.py` 
 pause state, QC, fact-check, licences, duplicates, token, scopes and the account's real publishing quota.
 Paid generation is refused until a monthly and a per-video budget are set.
 
+## Run it with Docker
+
+```bash
+cp .env.example .env    # set POSTGRES_PASSWORD, REDIS_PASSWORD, SECRET_KEY, TOKEN_ENCRYPTION_KEY
+docker compose up -d --build
+docker compose exec api python -m backend.cli create-owner --email you@example.com
+```
+
+Open http://localhost (or `HTTP_PORT`) and sign in. `SITE_ADDRESS` set to a domain name makes Caddy obtain
+HTTPS certificates automatically. In an emergency, without the dashboard:
+`docker compose exec api python -m backend.cli kill-switch --engage`.
+
 ## Development
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
-pip install -e '.[dev]'
-ruff check . && mypy && pytest
+pip install -e '.[dev,api,db,worker]'
+ruff check . && mypy && pytest     # integration tests also need TEST_DATABASE_URL (Postgres) and Redis
+cd frontend && npm ci && npm run dev   # dashboard on :3000, proxies /api to :8000
 ```
 
 Stack: Python 3.12+, FastAPI, SQLAlchemy, Pydantic, PostgreSQL, Redis + Celery, Next.js + TypeScript,

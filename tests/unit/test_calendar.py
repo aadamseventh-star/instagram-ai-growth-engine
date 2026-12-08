@@ -23,7 +23,8 @@ def test_slots_sorted_filtered_and_timezone_aware():
 
 def test_weekday_mask_and_target_cap():
     sunday = date(2026, 12, 13)
-    assert [d.strftime("%H:%M") for d in slots_for_date(sunday, "Asia/Kolkata", SLOTS, 5)] == ["08:30", "16:30", "22:00"]
+    times = [d.strftime("%H:%M") for d in slots_for_date(sunday, "Asia/Kolkata", SLOTS, 5)]
+    assert times == ["08:30", "16:30", "22:00"]
     assert len(slots_for_date(sunday, "Asia/Kolkata", SLOTS, 2)) == 2
     assert slots_for_date(sunday, "Asia/Kolkata", SLOTS, 0) == []
 
