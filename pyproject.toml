@@ -47,7 +47,7 @@ ignore = []
 [tool.mypy]
 python_version = "3.12"
 strict = true
-packages = ["backend", "publishing", "database", "scheduler"]
+packages = ["backend", "publishing", "database", "scheduler", "research_engine", "integrations"]
 plugins = []
 
 [[tool.mypy.overrides]]

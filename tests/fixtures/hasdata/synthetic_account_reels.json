@@ -1,0 +1,14 @@
+{
+  "_synthetic": "hand-written test fixture, not HasData output",
+  "reels": [
+    {"shortcode": "SYNTH001", "url": "https://www.instagram.com/reel/SYNTH001/",
+     "caption": "Why does ice float? Most liquids shrink when they freeze.\nMore below. #physics #science",
+     "playCount": 120000, "likeCount": 5400, "commentCount": 210, "timestamp": 1764460800,
+     "owner": {"username": "example_science", "id": "1", "isVerified": false},
+     "hashtags": ["physics", "science"]},
+    {"shortcode": "SYNTH002", "caption": "A second reel without play counts",
+     "likeCount": 800, "timestamp": "2026-11-30T10:00:00Z", "owner": {"username": "example_science"}},
+    {"caption": "An item with no shortcode or URL is dropped"}
+  ],
+  "nextPageToken": "SYNTH_TOKEN"
+}

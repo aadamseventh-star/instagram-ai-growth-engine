@@ -4,9 +4,10 @@ A self-hosted platform that researches, scripts, produces, quality-checks, publi
 original Instagram Reels across five content pillars, with a web dashboard, hard budget limits and an
 emergency stop.
 
-> **Status: Stages 1–2 of 10 are complete.** The database, API, owner controls, scheduler skeleton and the
-> 12-page dashboard run with Docker Compose. Nothing connects to Instagram, HasData, Anthropic or any
-> generation provider yet, and this is **not** production-ready. Progress is tracked in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
+> **Status: Stages 1–2 of 10 are complete; Stage 3 (HasData research) is built but not yet verified with a
+> working API key.** The database, API, owner controls, scheduler, research pipeline and the 12-page dashboard
+> run with Docker Compose. Nothing connects to Instagram, Anthropic or any generation provider yet, and this
+> is **not** production-ready. Progress is tracked in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
 
 ## Documents
 

@@ -60,13 +60,33 @@ Known gaps:
 - The dashboard's TypeScript types are written by hand rather than generated from OpenAPI.
 - Video download from the dashboard arrives with storage in Stage 5.
 
-## Stage 3 — HasData research integration 🔜
+## Stage 3 — HasData research integration 🟡 (built; live verification blocked by the API key)
 
 - MCP client to HasData Instagram MCP; runtime tool discovery; adapter + response normalisers
 - Research cache, credit budget, seed accounts/hashtags per pillar (dashboard-editable)
 - `research_observations` population; Research intelligence page
 - Tests: recorded-fixture unit tests; one **live** smoke test gated by `HASDATA_API_KEY`, reported verbatim
 **Credentials:** `HASDATA_API_KEY`, monthly research credit limit.
+
+**Result (2026-12-08):**
+- Built:
+  - MCP client with error classification and runtime tool discovery
+  - response cache with per-source TTLs
+  - credit reservation in the cost ledger: committed on success, released on failure, refused with no limit
+  - normalisers that copy metrics only when present
+  - research seeds (accounts and keywords per pillar), editable from the Research page
+  - `research.run` job, scheduled daily or started from the dashboard
+  - migration 0002
+- Tests: 128 pass (unit tests, plus integration tests against Postgres using a fake source and synthetic,
+  labelled fixtures). The live test is skipped by default.
+- End-to-end on real infrastructure: the dashboard queued a run, the scheduler dispatched it and the worker
+  called HasData. HasData answered **401 "Invalid api key"**. The reserved credits were released (0 charged),
+  the integration shows the error, and the job is marked failed without retrying.
+- **Not verified:** a successful call. That means the exact response keys, real observations and the credit
+  cost per call are still unconfirmed. To finish: fix the key, run `pytest tests/live -s` and
+  `scripts/record_hasdata_fixture.py`, and adjust the normaliser's candidate keys if needed.
+- Also fixed: Settings "Saved" confirmations were lost after a change (forms remount on reload), and the
+  smoke test treated red status badges as page errors.
 
 ## Stage 4 — AI agents: topics, fact-checking, scripting ⏳
 

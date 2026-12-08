@@ -1,0 +1,12 @@
+{
+  "_synthetic": "hand-written test fixture, not HasData output",
+  "sections": [
+    {"id": "trending_now", "title": "Trending now",
+     "keywords": [{"position": 1, "keyword": "solar eclipse", "postsCount": 1000, "link": "https://www.instagram.com/popular/solar-eclipse/"},
+                  {"position": 2, "keyword": "Solar Eclipse"}]},
+    {"id": "celebrities", "title": "Profiles to look out for",
+     "profiles": [{"username": "someone", "followersCount": 10}]},
+    {"id": "browse_categories", "title": "Find what you're into",
+     "categories": [{"name": "Science", "keyword": "science experiments"}]}
+  ]
+}

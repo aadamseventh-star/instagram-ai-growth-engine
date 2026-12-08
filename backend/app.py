@@ -7,7 +7,7 @@ from typing import Any
 from fastapi import FastAPI
 from sqlalchemy import text
 
-from backend.api.routers import auth, controls, dashboard
+from backend.api.routers import auth, controls, dashboard, research
 from backend.core.config import get_settings
 from backend.core.logging import configure_logging
 from backend.services.control_flags import read_kill_switch
@@ -27,6 +27,7 @@ def create_app() -> FastAPI:
     app.include_router(auth.router)
     app.include_router(controls.router)
     app.include_router(dashboard.router)
+    app.include_router(research.router)
 
     @app.get("/api/health", tags=["system"])
     def health() -> dict[str, Any]:

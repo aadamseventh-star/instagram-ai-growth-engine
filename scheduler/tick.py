@@ -10,6 +10,7 @@ import uuid
 from collections.abc import Callable
 from datetime import datetime
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -19,11 +20,12 @@ from database.defaults import ensure_defaults
 from database.enums import JobStatus
 from database.models import JobRun, PublishingSlot
 from scheduler.calendar import Slot, local_date_of, slots_for_date
-from scheduler.jobs import kill_switch_engaged, reclaim_expired
+from scheduler.jobs import enqueue_once, kill_switch_engaged, reclaim_expired
 from scheduler.registry import get_spec
 
 Dispatch = Callable[[str, uuid.UUID], str]  # (queue, job_id) -> celery task id
 DISPATCH_BATCH = 50
+RESEARCH_JOB = "research.run"  # handler in research_engine.jobs
 
 
 def run_tick(db: Session, settings: Settings, now: datetime, dispatch: Dispatch) -> dict[str, Any]:
@@ -58,6 +60,13 @@ def run_tick(db: Session, settings: Settings, now: datetime, dispatch: Dispatch)
         dispatched.append(job.idempotency_key)
 
     local_date = local_date_of(now, app.timezone)
+    research_enqueued = False
+    local_time = now.astimezone(ZoneInfo(app.timezone)).time()
+    if app.automation_running and not killed and local_time >= settings.research_local_time:
+        # One scheduled research run per local day; the idempotency key makes repeated ticks no-ops.
+        research_enqueued = enqueue_once(db, RESEARCH_JOB, f"{RESEARCH_JOB}:{local_date.isoformat()}",
+                                         {"trigger": "schedule"}) is not None
+
     slots = [Slot(s.position, s.local_time, s.weekday_mask, s.enabled)
              for s in db.scalars(select(PublishingSlot))]
     todays_slots = slots_for_date(local_date, app.timezone, slots, app.daily_reel_target)
@@ -72,4 +81,5 @@ def run_tick(db: Session, settings: Settings, now: datetime, dispatch: Dispatch)
         "dispatched": dispatched,
         "failed_unknown_type": failed_unknown,
         "held_by_kill_switch": held_by_kill_switch,
+        "research_enqueued": research_enqueued,
     }

@@ -1,0 +1,9 @@
+{
+  "_synthetic": "hand-written test fixture, not HasData output",
+  "reels": [
+    {"position": 1, "shortcode": "SYNTH101", "playCount": "98000", "caption": "The hidden math of traffic jams.",
+     "owner": {"username": "example_maths"}, "timestamp": 1764374400000},
+    {"position": 2, "shortcode": "SYNTH102", "playCount": -5, "likeCount": true,
+     "caption": "Negative and boolean metrics are rejected"}
+  ]
+}

@@ -35,3 +35,6 @@ renders/
 .DS_Store
 .idea/
 .vscode/
+
+# Redis snapshots from local runs
+dump.rdb

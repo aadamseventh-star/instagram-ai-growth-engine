@@ -41,8 +41,10 @@ from database.enums import (
     IntegrationStatus,
     JobStatus,
     LedgerStatus,
+    ObservationKind,
     RenderStatus,
     ReportKind,
+    SeedKind,
     SourceTier,
     UserRole,
 )
@@ -125,6 +127,20 @@ class AuditLog(IdMixin, TimestampMixin, Base):
 # ------------------------------------------------------------------------------------------------
 
 
+class ResearchSeed(IdMixin, TimestampMixin, Base):
+    """An owner-chosen public account or keyword that the research run collects, per pillar."""
+
+    __tablename__ = "research_seeds"
+    pillar: Mapped[str] = mapped_column(String(64), index=True)
+    kind: Mapped[SeedKind] = mapped_column(str_enum(SeedKind, length=16))
+    value: Mapped[str] = mapped_column(String(128))  # handle without "@", or keyword without "#"
+    enabled: Mapped[bool] = mapped_column(default=True)
+    priority: Mapped[int] = mapped_column(SmallInteger, default=0)  # higher is collected first
+    last_collected_at: Mapped[datetime | None]
+    last_error: Mapped[str | None] = mapped_column(Text)
+    __table_args__ = (UniqueConstraint("kind", "value", name="uq_research_seeds_kind_value"),)
+
+
 class ResearchSource(IdMixin, TimestampMixin, Base):
     """Raw cached response from a research provider call."""
 
@@ -141,8 +157,17 @@ class ResearchSource(IdMixin, TimestampMixin, Base):
 
 
 class ResearchObservation(IdMixin, TimestampMixin, Base):
+    """One fact observed in public research data. Metrics are NULL when the response did not contain them."""
+
     __tablename__ = "research_observations"
     source_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("research_sources.id"), index=True)
+    seed_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("research_seeds.id"), index=True)
+    kind: Mapped[ObservationKind] = mapped_column(str_enum(ObservationKind, length=32), default=ObservationKind.REEL)
+    external_id: Mapped[str | None] = mapped_column(String(64))  # Reel shortcode when present
+    owner_handle: Mapped[str | None] = mapped_column(String(128))
+    posted_at: Mapped[datetime | None]
+    hashtags: Mapped[list[str] | None] = mapped_column(ARRAY(String(128)))
+    position: Mapped[int | None] = mapped_column(SmallInteger)  # rank on a popular/trending page
     source_url: Mapped[str] = mapped_column(Text)
     research_date: Mapped[date] = mapped_column(Date, index=True)
     topic: Mapped[str] = mapped_column(Text)
@@ -154,7 +179,10 @@ class ResearchObservation(IdMixin, TimestampMixin, Base):
     pillar: Mapped[str | None] = mapped_column(String(64), index=True)
     observed_pattern: Mapped[str | None] = mapped_column(Text)
     confidence: Mapped[float] = mapped_column(Float)
-    __table_args__ = (CheckConstraint("confidence >= 0 AND confidence <= 1", name="confidence_range"),)
+    __table_args__ = (
+        CheckConstraint("confidence >= 0 AND confidence <= 1", name="confidence_range"),
+        UniqueConstraint("kind", "source_url", "research_date", name="uq_research_observations_daily"),
+    )
 
 
 class ScoringWeights(IdMixin, TimestampMixin, Base):

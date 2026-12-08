@@ -305,9 +305,19 @@ total = Σ w_d · score_d   (d ∈ curiosity, relevance, novelty, emotional_appe
   | `hasdata_instagram_comments_getInstagramComments` | `url` | `nextPageToken`, `includeMusic` | audience questions (aggregate only) |
   | `hasdata_instagram_location_getInstagramLocation` | `locationId` or `url` | — | not used initially |
 
-  **VERIFY (Stage 3):** response fields (which metrics are present per Reel) and credit cost per call —
-  pending a successful authenticated call.
-- Behind an interface `InstagramResearchSource` so a REST client or another provider can replace it.
+  **Documented by the tool descriptions** (tools/list): account and popular Reels carry play, like and comment
+  counts, caption, hashtags, owner, timestamp and shortcode; account *posts* carry no play counts; trending
+  returns sections of keywords with position and link. Failed calls return an MCP tool error
+  `HasData API error: <status> …` (401 seen live); unknown or private handles return an `error` field.
+  **Still to VERIFY with a working key:** the exact JSON key of each metric and of the item list (the
+  normaliser tries the camelCase names used in the descriptions and records which it found), and the credit
+  cost per call (HasData pages say 5 or 10; the app reserves `HASDATA_CREDITS_PER_CALL`, default 10).
+- Behind an interface `InstagramResearchSource` (`research_engine/source.py`) so a REST client or another
+  provider can replace it. Implemented in Stage 3: `integrations/hasdata_mcp/client.py` (sync wrapper over
+  the `mcp` SDK), `research_engine/{cache,credits,normalize,runner,jobs}.py`, job type `research.run`
+  (daily at `RESEARCH_LOCAL_TIME` while automation runs, or manually from the dashboard). Sources used:
+  trending keywords, account Reels (seed accounts) and popular Reels (seed keywords); posts, comments and
+  locations are not used yet.
 - **Budget**: `RESEARCH_MONTHLY_CREDIT_LIMIT` and per-run limit. Each call reserves estimated credits first.
 - **Cache**: request fingerprint (tool + normalised args) → `research_sources` with TTL (profiles 24 h,
   posts 6 h, hashtags 12 h, configurable). Cached responses are reused before spending credits.

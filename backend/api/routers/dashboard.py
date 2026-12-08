@@ -25,7 +25,7 @@ from backend.domain.content_state import ContentStatus
 from backend.services.controls import snapshot
 from database.base import utcnow
 from database.defaults import month_start
-from database.enums import CostCategory, IntegrationStatus, JobStatus, LedgerStatus
+from database.enums import CostCategory, IntegrationStatus, JobStatus, LedgerStatus, ObservationKind
 from database.models import (
     AccountSnapshot,
     AuditLog,
@@ -150,18 +150,24 @@ def overview(_: Auth, db: DbSession) -> dict[str, Any]:
 
 @router.get("/research/observations")
 def research_observations(
-    _: Auth, db: DbSession, pillar: str | None = None, limit: int = Query(100, le=500)
+    _: Auth, db: DbSession, pillar: str | None = None, kind: ObservationKind | None = None,
+    limit: int = Query(100, le=500),
 ) -> dict[str, Any]:
     q = select(ResearchObservation).order_by(ResearchObservation.research_date.desc(),
+                                             ResearchObservation.views.desc().nulls_last(),
                                              ResearchObservation.created_at.desc()).limit(limit)
     if pillar:
         q = q.where(ResearchObservation.pillar == pillar)
+    if kind:
+        q = q.where(ResearchObservation.kind == kind)
     items = db.scalars(q).all()
     return {"items": [
-        {"id": str(o.id), "source_url": o.source_url, "research_date": o.research_date.isoformat(),
-         "topic": o.topic, "hook": o.hook, "views": o.views, "likes": o.likes, "comments": o.comments,
-         "category": o.category, "pillar": o.pillar, "observed_pattern": o.observed_pattern,
-         "confidence": o.confidence}
+        {"id": str(o.id), "kind": o.kind.value, "source_url": o.source_url,
+         "research_date": o.research_date.isoformat(), "topic": o.topic, "hook": o.hook,
+         "owner_handle": o.owner_handle, "posted_at": o.posted_at.isoformat() if o.posted_at else None,
+         "views": o.views, "likes": o.likes, "comments": o.comments, "hashtags": o.hashtags,
+         "position": o.position, "category": o.category, "pillar": o.pillar,
+         "observed_pattern": o.observed_pattern, "confidence": o.confidence}
         for o in items
     ]}
 

@@ -85,3 +85,13 @@ class IntegrationStatus(StrEnum):
 class ReportKind(StrEnum):
     WEEKLY = "weekly"
     MONTHLY = "monthly"
+
+
+class SeedKind(StrEnum):
+    ACCOUNT = "account"  # public Instagram handle -> reels tool
+    KEYWORD = "keyword"  # keyword or hashtag -> popular reels tool
+
+
+class ObservationKind(StrEnum):
+    REEL = "reel"  # one public Reel with its public metrics
+    TRENDING_KEYWORD = "trending_keyword"  # a keyword Instagram lists on its logged-out popular page

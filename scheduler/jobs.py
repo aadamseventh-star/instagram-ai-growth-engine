@@ -94,7 +94,8 @@ def run_job(
         result = handler(db, job)
     except Exception as exc:  # noqa: BLE001 - every failure is recorded, then re-raised for Celery retry
         db.rollback()
-        retry = job.attempts < MAX_ATTEMPTS
+        # Errors marked ``retryable = False`` (bad API key, budget refused) fail at once: retrying cannot help.
+        retry = job.attempts < MAX_ATTEMPTS and getattr(exc, "retryable", True)
         db.execute(update(JobRun).where(JobRun.id == job_id).values(
             status=JobStatus.QUEUED if retry else JobStatus.FAILED,
             error=f"{type(exc).__name__}: {exc}"[:4000],

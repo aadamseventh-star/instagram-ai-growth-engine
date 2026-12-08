@@ -7,6 +7,7 @@ from typing import Any
 
 import redis
 
+import scheduler.handlers  # noqa: F401 - registers job types
 from backend.core.config import get_settings
 from backend.core.logging import configure_logging, get_logger
 from database.base import utcnow

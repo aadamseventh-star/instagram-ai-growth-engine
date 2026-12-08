@@ -12,6 +12,7 @@ Safety-relevant defaults:
 
 from __future__ import annotations
 
+from datetime import time
 from decimal import Decimal
 from enum import StrEnum
 from functools import lru_cache
@@ -83,7 +84,19 @@ class Settings(BaseSettings):
 
     # --- HasData (research) ------------------------------------------------------------------------
     hasdata_api_key: SecretStr | None = None
-    hasdata_mcp_url: str | None = None  # confirmed in Stage 3
+    hasdata_mcp_url: str = "https://mcp.hasdata.com/mcp?apis=instagram"
+    # HasData does not report credits per call through MCP, and its public pages disagree (5 vs 10 credits
+    # for Instagram). Each call reserves this estimate against the monthly credit limit.
+    hasdata_credits_per_call: int = Field(default=10, ge=1)
+    hasdata_usd_per_credit: Decimal | None = Field(default=None, ge=0)  # plan price / plan credits, optional
+    hasdata_timeout_seconds: float = Field(default=90, gt=0)
+
+    # --- Research engine ---------------------------------------------------------------------------
+    research_local_time: time = time(6, 0)  # daily research run, in the scheduling timezone
+    research_max_calls_per_run: int = Field(default=20, ge=1, le=500)
+    research_cache_hours_account: int = Field(default=12, ge=1)
+    research_cache_hours_keyword: int = Field(default=12, ge=1)
+    research_cache_hours_trending: int = Field(default=6, ge=1)
 
     # --- Meta / Instagram --------------------------------------------------------------------------
     meta_app_id: str | None = None

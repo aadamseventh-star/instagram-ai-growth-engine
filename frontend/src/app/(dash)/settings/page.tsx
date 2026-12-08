@@ -24,11 +24,15 @@ function useSaver() {
   return { save, note };
 }
 
-function GeneralSettings({ s, reload }: { s: AppSettingsPayload; reload: () => void }) {
+// The forms below are re-keyed on fresh server data so they reset to what was saved; their "Saved" notes
+// therefore live in the parent (useSaver there), or a successful save would remount the form and hide it.
+type Saver = ReturnType<typeof useSaver>;
+
+function GeneralSettings({ s, reload, saver }: { s: AppSettingsPayload; reload: () => void; saver: Saver }) {
   const [timezone, setTimezone] = useState(s.timezone);
   const [target, setTarget] = useState(s.daily_reel_target);
   const [enabled, setEnabled] = useState(() => new Set(s.pillars.filter((p) => p.enabled).map((p) => p.key)));
-  const { save, note } = useSaver();
+  const { save, note } = saver;
   const zones = Intl.supportedValuesOf("timeZone");
 
   return (
@@ -77,9 +81,9 @@ function GeneralSettings({ s, reload }: { s: AppSettingsPayload; reload: () => v
   );
 }
 
-function SlotsEditor({ initial, reload }: { initial: Slot[]; reload: () => void }) {
+function SlotsEditor({ initial, reload, saver }: { initial: Slot[]; reload: () => void; saver: Saver }) {
   const [slots, setSlots] = useState<Slot[]>(initial.map((s) => ({ ...s, local_time: s.local_time.slice(0, 5) })));
-  const { save, note } = useSaver();
+  const { save, note } = saver;
   const update = (i: number, patch: Partial<Slot>) => setSlots(slots.map((s, j) => (j === i ? { ...s, ...patch } : s)));
 
   return (
@@ -120,16 +124,17 @@ function SlotsEditor({ initial, reload }: { initial: Slot[]; reload: () => void 
 
 function BudgetEditor() {
   const { data, error, reload } = useApi<Budget>("/api/budgets/current");
+  const saver = useSaver();
   if (error) return <ErrorNote message={error} />;
   if (!data) return <Loading />;
-  return <BudgetForm key={JSON.stringify(data)} b={data} reload={reload} />;
+  return <BudgetForm key={JSON.stringify(data)} b={data} reload={reload} saver={saver} />;
 }
 
-function BudgetForm({ b, reload }: { b: Budget; reload: () => void }) {
+function BudgetForm({ b, reload, saver }: { b: Budget; reload: () => void; saver: Saver }) {
   const [monthly, setMonthly] = useState(b.monthly_limit_usd ?? "");
   const [perVideo, setPerVideo] = useState(b.per_video_limit_usd ?? "");
   const [credits, setCredits] = useState(b.research_credit_limit?.toString() ?? "");
-  const { save, note } = useSaver();
+  const { save, note } = saver;
   const orNull = (v: string) => (v.trim() === "" ? null : v.trim());
   return (
     <Card title="Budgets (current month)" className="mt-6">
@@ -158,13 +163,15 @@ function BudgetForm({ b, reload }: { b: Budget; reload: () => void }) {
 
 export default function SettingsPage() {
   const { data, error, reload } = useApi<AppSettingsPayload>("/api/settings");
+  const generalSaver = useSaver();
+  const slotsSaver = useSaver();
   if (error) return <ErrorNote message={error} />;
   if (!data) return <Loading />;
   return (
     <>
       <PageHeader title="Settings" description="Changes take effect within a minute and are recorded in the audit log." />
-      <GeneralSettings key={`g-${JSON.stringify(data)}`} s={data} reload={reload} />
-      <SlotsEditor key={`s-${JSON.stringify(data.slots)}`} initial={data.slots} reload={reload} />
+      <GeneralSettings key={`g-${JSON.stringify(data)}`} s={data} reload={reload} saver={generalSaver} />
+      <SlotsEditor key={`s-${JSON.stringify(data.slots)}`} initial={data.slots} reload={reload} saver={slotsSaver} />
       <BudgetEditor />
     </>
   );

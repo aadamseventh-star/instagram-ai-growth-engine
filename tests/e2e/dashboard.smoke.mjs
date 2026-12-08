@@ -22,6 +22,13 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 let recording = false; // the unauthenticated visit below produces expected 401s
 page.on("console", (m) => { if (recording && m.type() === "error") failures.push(`console error on ${page.url()}: ${m.text()}`); });
 page.on("pageerror", (e) => failures.push(`page error on ${page.url()}: ${e.message}`));
+// A page "fails to load" when one of its API reads fails. (Red badges and error notes can be correct data,
+// e.g. a provider's recorded error, so the rendered colour is not a signal.)
+page.on("response", (r) => {
+  const url = new URL(r.url());
+  if (recording && url.pathname.startsWith("/api/") && r.request().method() === "GET" && r.status() >= 400)
+    failures.push(`GET ${url.pathname} returned ${r.status()} on ${page.url()}`);
+});
 
 // Unauthenticated visit is sent to the login page.
 await page.goto(`${BASE}/`);
@@ -37,8 +44,6 @@ for (const [path, heading] of PAGES) {
   await page.goto(`${BASE}${path}`);
   await page.getByRole("heading", { level: 1, name: heading }).waitFor({ timeout: 10000 });
   await page.waitForLoadState("networkidle");
-  const errorBox = await page.locator(".bg-red-50").count();
-  if (errorBox) failures.push(`${path}: error message rendered`);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${path === "/" ? "overview" : path.slice(1)}.png`, fullPage: true });
 }
 

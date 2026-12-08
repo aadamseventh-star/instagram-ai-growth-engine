@@ -16,7 +16,7 @@ WORKDIR /app
 COPY pyproject.toml ./
 RUN mkdir -p backend agents integrations research_engine video_engine publishing analytics scheduler database \
     && for d in backend agents integrations research_engine video_engine publishing analytics scheduler database; do touch $d/__init__.py; done \
-    && pip install '.[api,db,worker]' \
+    && pip install '.[api,db,worker,ai]' \
     && pip uninstall -y instagram-growth-engine
 
 COPY backend ./backend

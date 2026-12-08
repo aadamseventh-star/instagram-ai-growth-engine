@@ -22,6 +22,18 @@ chat, issues or commits** — they go into the server's `.env` file (or your hos
 
 These can later be edited in the dashboard; the environment values are the initial limits.
 
+## HasData (Stage 3)
+
+1. Create a HasData account and copy the API key from its dashboard. Check that the key works in HasData's
+   own API playground before using it here.
+2. Set `HASDATA_API_KEY` in `.env` on the server (never commit it). In a Claude Code cloud session the key is
+   stored as an environment network secret for `mcp.hasdata.com` (header `x-api-key`) instead, and the app
+   runs with `HASDATA_API_KEY=proxy-injected`.
+3. In the dashboard: Settings → Budgets → "HasData credits / month". With no limit set, no call is made.
+4. Optional: `HASDATA_CREDITS_PER_CALL` (default 10, reserved per call; HasData's public pages say 5 to 10
+   for Instagram) and `HASDATA_USD_PER_CREDIT` (your plan price divided by its credits) for cost reporting.
+5. Verify with one live call: `HASDATA_LIVE=1 HASDATA_API_KEY=... pytest tests/live -s`.
+
 ## Instagram connection (Stage 6, preview)
 
 Detailed click-by-click steps will be written in Stage 6 against Meta's current UI. In outline: create a
