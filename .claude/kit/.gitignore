@@ -1,0 +1,5 @@
+node_modules/
+models/
+vendor/
+.venv/
+__pycache__/
