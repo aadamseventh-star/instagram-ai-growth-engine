@@ -1,6 +1,6 @@
 import sys,re,os
-NAMES=dict(coin='coin-vs-train',jump='jump-in-train',getup='knight-get-up',lightning='knight-vs-lightning',trex='trex-chase',hole='hole-through-earth',fart='hold-a-fart',stop='earth-stops-spinning'); v=sys.argv[1]; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),NAMES[v]))
-src=open('../knight-vs-train/sfx.py').read()
+v=sys.argv[1]; os.chdir(f'/tmp/claude-0/s/510326902615/scratchpad/v2/{v}')
+src=open('/tmp/claude-0/s/510326902615/scratchpad/train/sfx.py').read()
 D=float(re.search(r'DURATION = ([\d.]+)',open('src/shots.js').read())[1]); head,rest=src.split('# train bed'); _,mix=rest.split("r=wave.open('audio/vo.wav')")
 exec(head.replace('28.4',str(D)))
 def knock(f=180,d=.25): t=t_(d); return np.sin(2*np.pi*f*t*(1-.3*t/d))*np.exp(-t*22)+bp(rng.standard_normal(len(t)),300,2500)*np.exp(-t*60)
@@ -109,8 +109,80 @@ if v=='stop':
     for i in range(6): add(out,14.2+i*.45,knock(200+70*rng.random(),.15),.25)
     t=t_(1.6); add(out,17.0,lp(rng.standard_normal(len(t)),500)*4*(t/1.6)**1.5*np.minimum(1,(1.6-t)/.12),.55)
     pop(18.9,523,.14); add(out,19.3,whoosh(.9),.3); pop(22.0,784,.14); thud(24.15,.35); add(out,24.18,bp(rng.standard_normal(int(.35*SR)),700,5000)*np.exp(-t_(.35)*9),.5); add(out,24.2,clang(1500,.5,5),.14); gap=[(1.0,1.6),(3.6,4.0),(9.3,9.7),(24.05,24.7)]
+def riser(a,b,g=.3):
+    t=t_(b-a); d=b-a; add(out,a,(np.sin(2*np.pi*(120*t+300*t*t/d))*.35+bp(rng.standard_normal(len(t)),600,5000)*.8)*(t/d)**2.2,g)
+def hit(x,g=.6): add(out,x,boom(1.1,95,30),g); add(out,x,knock(130,.3),g*.6)
+def wind(a,b,g):
+    t=t_(b-a); d=b-a; add(out,a,bp(rng.standard_normal(len(t)),250,1600)*(1+.35*np.sin(2*np.pi*1.3*t)+.2*np.sin(2*np.pi*3.1*t))*np.minimum(1,t/.15)*np.minimum(1,(d-t)/.15),g)
+def splash(x,g=.5,d=.9): t=t_(d); add(out,x,bp(rng.standard_normal(len(t)),400,6000)*np.exp(-t*4.5)*np.minimum(1,t/.02),g)
+def moan(x,d,g,f=110): t=t_(d); add(out,x,np.sin(2*np.pi*(f*t+18*np.sin(np.pi*t/d)))*np.sin(np.pi*t/d)+.3*np.sin(4*np.pi*(f*t+18*np.sin(np.pi*t/d)))*np.sin(np.pi*t/d),g)
+if v=='fall':
+    bed([(0,1.1),(1.9,1.1),(5.9,.6),(6.0,.12),(8.1,.25),(12.0,.4),(14.4,.6),(15.4,.2),(17.6,.6),(17.7,1.1),(20.8,1.2),(20.9,.05),(23.6,.12),(25.1,1.1),(D,1.1)])
+    add(out,.12,whoosh(.7),.7); wind(.3,4.7,.3); riser(3.2,4.7,.3); hit(4.72,.4); wind(4.72,6.4,.35); pop(8.12,523,.16); pop(9.4,392,.14); pop(9.9,523,.14); add(out,12.05,whoosh(.6),.4)
+    add(out,14.45,clang(300,.3,2),.12); hit(14.45,.75); splash(14.46,.7); hit(15.46,.45); t=t_(2.1); add(out,15.5,lp(np.sign(np.sin(2*np.pi*78*t))+np.sign(np.sin(2*np.pi*81*t)),420)*np.minimum(1,(2.1-t)/.3),.13)
+    wind(17.7,20.8,.45); riser(19.0,20.8,.35)
+    for i in range(5): add(out,20.83+i*.09,crash(.35),.3-.03*i)
+    hit(21.15,.6); add(out,21.2,bp(rng.standard_normal(int(.5*SR)),300,2500)*np.exp(-t_(.5)*8),.4); pop(22.5,659,.17); pop(22.65,880,.14); pop(24.0,523,.15); pop(24.4,659,.15); wind(25.1,D,.35); riser(25.3,D-.05,.25); gap=[(5.8,6.45),(20.7,21.6)]
+if v=='bhole':
+    bed([(0,.3),(1.4,.9),(1.5,.1),(6.1,.3),(7.8,.3),(7.9,.1),(13,.3),(14.8,1.0),(14.95,.15),(18.3,.2),(23,.6),(D,.3)])
+    riser(.2,1.45,.5); hit(1.45,.75); zap(1.45,1.8,.12); pop(1.95,1175,.12); pop(2.3,1568,.08); hit(3.4,.6); hit(4.0,.35); t=t_(1.2); add(out,4.85,np.sin(2*np.pi*(500*t-150*t*t))*np.sin(np.pi*t/1.2),.09)
+    for x in (6.43,7.10): add(out,x-.12,whoosh(.35),.8); zap(x,x+.12,.12)
+    riser(8.0,9.6,.25); hit(9.7,.4); tick(9.9,.2); t=t_(1.9); add(out,10.9,np.sin(2*np.pi*46*t)*(1+.6*np.sin(2*np.pi*5*t))*np.minimum(1,t/.4),.2); riser(12.6,14.85,.5); hit(14.85,1.0); thud(14.9,.6); crash_=crash(1.0); add(out,14.86,crash_,.35)
+    pop(16.0,784,.13); pop(16.92,1318,.11); pop(17.3,523,.12)
+    for i in range(6): pop(18.35+i*.26,880 if i%2 else 1175,.13)
+    for i in range(8): step(19.95+i*.17,.25)
+    add(out,21.6,whoosh(1.1),.6); riser(22.6,D-.02,.35); gap=[(1.4,1.95),(14.75,15.4)]
+if v=='ocean':
+    bed([(0,.5),(.3,.7),(.7,.06),(1.4,.06),(2.4,.8),(5.1,1.1),(7.9,1.0),(10.5,.3),(13.1,.4),(13.2,1.2),(15.1,1.0),(17.05,.5),(17.55,.15),(21.7,.25),(23.05,.5),(D,.5)])
+    splash(0,.35,.5); t=t_(.75); add(out,0,bp(rng.standard_normal(len(t)),200,3500)*(t/.75)**.6*np.minimum(1,(.75-t)/.1),.55); add(out,.05,whoosh(.7),.6); pop(.85,220,.22); add(out,1.25,whoosh(1.1),.65); t=t_(1.0); add(out,1.3,np.sin(2*np.pi*(900*t-330*t*t))*np.minimum(1,(1-t)/.2)*np.minimum(1,t/.05),.08)
+    wind(2.42,5.1,.35); riser(3.4,4.85,.3); hit(4.87,.45)
+    for i in range(10): tick(2.6+i*.22,.12)
+    wind(5.12,7.95,.45)
+    for i in range(12): tick(6.6+i*.105,.13)
+    moan(8.05,1.6,.2,105); moan(9.3,1.2,.13,150); wind(7.96,10.5,.28); add(out,8.2,whoosh(.5),.45)
+    for i in range(8): add(out,10.58+i*.06,knock(90+8*i,.22),.35)
+    hit(10.6,.55); moan(10.9,1.6,.14,62); pop(11.05,659,.16); pop(11.75,784,.13); wind(13.15,17.05,.5); riser(13.4,15.1,.35); hit(15.15,.45)
+    for i in range(14): tick(15.3+i*.1,.12)
+    hit(17.53,.7); moan(17.6,.9,.22,130); t=t_(.5); add(out,17.55,np.sin(2*np.pi*(180*t+260*t*t))*np.exp(-t*4),.3)
+    t=t_(1.4); add(out,19.4,np.sin(2*np.pi*(520*t-130*t*t))*np.sin(np.pi*t/1.4),.1); hit(20.9,.35); splash(21.8,.25); splash(22.4,.18); moan(22.0,1.2,.17,90)
+    for x in (23.1,23.65,24.15): splash(x,.2,.45)
+    gap=[(.6,1.3),(17.0,17.6)]
+if v=='cube':
+    bed([(0,.25),(1.3,.15),(4,.2),(6,.35),(8,.2),(10.6,.6),(12,.6),(13.4,.4),(14.8,.4),(14.88,.02),(17.1,.02),(17.3,.5),(19.7,1.8),(19.8,.05),(D,.25)])
+    hit(0,.7); add(out,0,clang(180,.8,4),.14); add(out,.5,whoosh(.7),.4); pop(1.4,659,.14)
+    for i,x in enumerate((1.9,2.1,2.3)): pop(x,523+120*i,.07)
+    for i in range(10): step(4.05+i*.19,.22)
+    for i in range(8): step(6.0+i*.18,.28); 
+    add(out,7.3,bp(rng.standard_normal(int(.6*SR)),300,2600)*np.exp(-t_(.6)*5),.4)
+    for i in range(12): pop(8.2+i*.04,300+22*i,.08)
+    hit(8.7,.5); t=t_(2.0); add(out,8.5,np.sin(2*np.pi*52*t)*(1+.7*np.sin(2*np.pi*1.3*t))*np.minimum(1,(2-t)/.3),.16)
+    t=t_(1.5); add(out,10.7,bp(rng.standard_normal(len(t)),200,2600)*np.sin(np.pi*t/1.5),.55); splash(12.0,.4); pop(12.25,784,.17); wind(13.4,14.85,.4); hit(14.9,.4); pop(15.8,330,.17); add(out,17.2,whoosh(.4),.4)
+    for i in range(8): add(out,17.4+i*.045,knock(150+20*i,.15),.22)
+    riser(18.0,19.72,.6); t=t_(1.6); add(out,18.1,lp(rng.standard_normal(len(t)),300)*4*(t/1.6)**1.4,.45); hit(19.73,1.0); add(out,19.74,crash(.8),.3); pop(21.15,523,.16); pop(21.8,392,.16); riser(22.75,D-.12,.4); hit(D-.12,.5); gap=[(14.8,17.2),(19.65,20.3)]
+if v=='whale':
+    bed([(0,.7),(.9,1.0),(1.0,.3),(2.2,.1),(6.7,.15),(6.8,.9),(8.6,.9),(8.65,.1),(11,.3),(14.1,.4),(15.7,.2),(18.8,.9),(18.95,.2),(20,.35),(22.3,.8),(22.45,.15),(24.4,.1),(26,.2),(D,.7)],.4)
+    add(out,0,whoosh(.95),.8); wind(0,.95,.4); hit(.95,1.1); thud(.96,.8); add(out,.97,crash(1.0),.35); moan(1.2,.9,.2,85)
+    pop(2.25,440,.12); thud(2.55,.4); pop(3.0,784,.16)
+    for i in range(25): thud(4.5+i*.062,.13); pop(4.5+i*.062,300+12*i,.05)
+    hit(6.25,.4); add(out,6.76,whoosh(.5),.5); moan(6.9,1.7,.24,95)
+    for i in range(9): pop(7+i*.18,700+rng.random()*600,.05)
+    for x in (8.95,9.05,9.15): hit(x,.3)
+    moan(9.3,1.6,.2,75); t=t_(1.3); add(out,9.3,lp(rng.standard_normal(len(t)),260)*4*(t/1.3),.3)
+    t=t_(3.0); add(out,11.05,bp(rng.standard_normal(len(t)),3000,9000)*(.4+.6*t/3)*np.minimum(1,(3-t)/.2),.16); riser(11.6,13.9,.18); pop(13.2,880,.13)
+    t=t_(.9); add(out,14.3,bp(rng.standard_normal(len(t)),400,2500)*np.sin(np.pi*t/.9),.35)
+    for i in range(4): pop(14.75+i*.2,1175 if i%2 else 880,.11)
+    t=t_(3.1); add(out,15.7,np.sin(2*np.pi*(70*t+16*t*t))*(1+.6*np.sin(2*np.pi*(6*t+2*t*t)))*np.minimum(1,t/.3),.17); riser(16.4,18.9,.5)
+    def splat(x,g): add(out,x,bp(rng.standard_normal(int(.18*SR)),150,1800)*np.exp(-t_(.18)*22),g)
+    hit(18.92,1.1); thud(18.93,.7); add(out,18.93,crash(.9),.35)
+    for i in range(12): splat(19.15+rng.random()*.8,.35)
+    hit(20.0,.5); t=t_(1.9); add(out,20.0,lp(np.sign(np.sin(2*np.pi*46*t))*(1+.3*np.sin(2*np.pi*9*t)),300)*np.minimum(1,(1.9-t)/.2),.14); add(out,20.9,horn(.5),.13)
+    riser(21.5,22.37,.4); hit(22.37,1.1); thud(22.38,.7); add(out,22.38,crash(.9),.35)
+    for i in range(16): splat(22.75+i*.09,.38)
+    pop(23.35,784,.17)
+    for i in range(8): step(24.4+i*.18,.2)
+    pop(24.75,523,.15); pop(25.35,659,.15); add(out,25.6,clang(2400,.2,2),.1); riser(26.0,D-.02,.45); wind(26.5,D,.3); gap=[(.9,1.5),(18.7,19.4),(22.2,22.9)]
 for c in CUTS: add(out,c-.12,whoosh(.26),.22)
-B=60/112/2; notes={'coin':[55,55,65.4,55,82.4,55,73.4,65.4],'jump':[65.4,65.4,98,65.4,87.3,65.4,98,110],'getup':[49,49,73.4,49,58.3,49,73.4,65.4],'trex':[49,49,58.3,49,46.2,49,65.4,58.3],'hole':[55,55,82.4,55,65.4,55,73.4,49],'fart':[65.4,98,65.4,98,87.3,65.4,98,77.8],'stop':[46.2,46.2,69.3,46.2,55,46.2,61.7,51.9],'lightning':[46.2,46.2,55,46.2,69.3,46.2,61.7,55]}[v]
+B=60/112/2; notes={'fall':[46.2,46.2,69.3,46.2,55,46.2,61.7,69.3],'bhole':[49,49,58.3,49,73.4,49,69.3,58.3],'ocean':[55,55,65.4,55,82.4,55,73.4,49],'cube':[49,49,73.4,49,58.3,49,65.4,73.4],'whale':[43.7,43.7,65.4,43.7,51.9,43.7,58.3,65.4],'coin':[55,55,65.4,55,82.4,55,73.4,65.4],'jump':[65.4,65.4,98,65.4,87.3,65.4,98,110],'getup':[49,49,73.4,49,58.3,49,73.4,65.4],'trex':[49,49,58.3,49,46.2,49,65.4,58.3],'hole':[55,55,82.4,55,65.4,55,73.4,49],'fart':[65.4,98,65.4,98,87.3,65.4,98,77.8],'stop':[46.2,46.2,69.3,46.2,55,46.2,61.7,51.9],'lightning':[46.2,46.2,55,46.2,69.3,46.2,61.7,55]}[v]
 for i in range(int(D/B)):
     x=i*B
     if any(a<x<b for a,b in gap): continue
