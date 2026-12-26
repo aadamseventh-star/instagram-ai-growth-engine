@@ -1,6 +1,6 @@
 # Film 02: The snail with a harpoon
 
-**Slot:** 2027-01-08, 10:00 IST (2027-01-08T04:30:00Z) on YouTube Shorts and Instagram Reels
+**Slot:** 2026-12-27, 10:00 IST (2026-12-27T04:30:00Z) on YouTube Shorts and Instagram Reels
 
 **Hook:** This seashell is loaded.  
 **Opening image:** Shell fires a harpoon across the frame

@@ -1,6 +1,6 @@
 # Film 03: How the pump knows your tank is full
 
-**Slot:** 2027-01-08, 13:00 IST (2027-01-08T07:30:00Z) on YouTube Shorts and Instagram Reels
+**Slot:** 2026-12-27, 13:00 IST (2026-12-27T07:30:00Z) on YouTube Shorts and Instagram Reels
 
 **Hook:** Click! Your tank is full. But who told the pump?  
 **Opening image:** Nozzle in the car kicks as it clicks off

@@ -1,6 +1,6 @@
 # Film 05: Metals that join in space
 
-**Slot:** 2027-01-08, 19:00 IST (2027-01-08T13:30:00Z) on YouTube Shorts and Instagram Reels
+**Slot:** 2026-12-27, 19:00 IST (2026-12-27T13:30:00Z) on YouTube Shorts and Instagram Reels
 
 **Hook:** Touch two pieces of clean metal in space, and they can become one.  
 **Opening image:** Blue and gold blocks meet above Earth and stay joined

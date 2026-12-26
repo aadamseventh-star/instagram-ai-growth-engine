@@ -1,6 +1,6 @@
 # Film 01: The bolt that breaks on purpose
 
-**Slot:** 2027-01-08, 06:30 IST (2027-01-08T01:00:00Z) on YouTube Shorts and Instagram Reels
+**Slot:** 2026-12-27, 06:30 IST (2026-12-27T01:00:00Z) on YouTube Shorts and Instagram Reels
 
 **Hook:** This bolt just snapped. That means it's perfect.  
 **Opening image:** Gold tail tears off a bolt, close-up

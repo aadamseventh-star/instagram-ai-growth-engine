@@ -1,6 +1,6 @@
 # Film 06: How the balls get into a bearing
 
-**Slot:** 2027-01-08, 22:00 IST (2027-01-08T16:30:00Z) on YouTube Shorts and Instagram Reels
+**Slot:** 2026-12-27, 22:00 IST (2026-12-27T16:30:00Z) on YouTube Shorts and Instagram Reels
 
 **Hook:** These balls are bigger than the gap. So how did they get in?  
 **Opening image:** Gold ball bounces off the gap

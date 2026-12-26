@@ -1,6 +1,6 @@
 # Film 04: Why golf balls have dimples
 
-**Slot:** 2027-01-08, 16:00 IST (2027-01-08T10:30:00Z) on YouTube Shorts and Instagram Reels
+**Slot:** 2026-12-27, 16:00 IST (2026-12-27T10:30:00Z) on YouTube Shorts and Instagram Reels
 
 **Hook:** Same swing. Same weight. One flies twice as far.  
 **Opening image:** Two clubs strike a smooth and a dimpled ball together
