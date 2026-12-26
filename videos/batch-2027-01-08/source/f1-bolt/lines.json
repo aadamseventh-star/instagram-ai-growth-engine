@@ -1,0 +1,68 @@
+[
+ {
+  "i": 0,
+  "text": "This bolt just snapped. That means it's perfect.",
+  "start": 0,
+  "dur": 2.482
+ },
+ {
+  "i": 1,
+  "text": "Why would engineers want a bolt to break?",
+  "start": 2.662,
+  "dur": 1.924
+ },
+ {
+  "i": 2,
+  "text": "Steel bridges hold together by squeeze. Too loose, and the plates slip. Too tight, and the bolt can fail.",
+  "start": 4.885,
+  "dur": 5.711
+ },
+ {
+  "i": 3,
+  "text": "But nobody can see squeeze.",
+  "start": 10.747,
+  "dur": 1.407
+ },
+ {
+  "i": 4,
+  "text": "So this bolt has a weak neck, cut to an exact size.",
+  "start": 12.354,
+  "dur": 2.862
+ },
+ {
+  "i": 5,
+  "text": "One socket grips the tail. The other turns the nut.",
+  "start": 15.336,
+  "dur": 2.851
+ },
+ {
+  "i": 6,
+  "text": "Tighter. Tighter.",
+  "start": 18.307,
+  "dur": 0.995
+ },
+ {
+  "i": 7,
+  "text": "Snap!",
+  "start": 19.552,
+  "dur": 0.575
+ },
+ {
+  "i": 8,
+  "text": "The neck lets go right when the grip is strong enough.",
+  "start": 20.577,
+  "dur": 2.212
+ },
+ {
+  "i": 9,
+  "text": "So inspectors just look for missing tails.",
+  "start": 22.939,
+  "dur": 2.148
+ },
+ {
+  "i": 10,
+  "text": "On this bridge, the broken bolts are the good ones.",
+  "start": 25.237,
+  "dur": 2.558
+ }
+]

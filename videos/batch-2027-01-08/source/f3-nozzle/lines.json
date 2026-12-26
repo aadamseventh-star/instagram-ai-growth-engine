@@ -1,0 +1,68 @@
+[
+ {
+  "i": 0,
+  "text": "Click! Your tank is full. But who told the pump?",
+  "start": 0,
+  "dur": 2.319
+ },
+ {
+  "i": 1,
+  "text": "There's no camera and no computer in this nozzle.",
+  "start": 2.519,
+  "dur": 2.601
+ },
+ {
+  "i": 2,
+  "text": "So how does it know?",
+  "start": 5.221,
+  "dur": 0.945
+ },
+ {
+  "i": 3,
+  "text": "Look at the tip. See that tiny hole?",
+  "start": 6.466,
+  "dur": 1.856
+ },
+ {
+  "i": 4,
+  "text": "Fuel rushing through the nozzle creates suction, and it sips air through that hole.",
+  "start": 8.472,
+  "dur": 4.005
+ },
+ {
+  "i": 5,
+  "text": "While it can breathe, the fuel keeps flowing.",
+  "start": 12.626,
+  "dur": 2.064
+ },
+ {
+  "i": 6,
+  "text": "Now watch the fuel rise, and cover the hole.",
+  "start": 14.84,
+  "dur": 2.314
+ },
+ {
+  "i": 7,
+  "text": "No more air! The suction jumps, lifts a rubber disc, and frees a spring.",
+  "start": 17.454,
+  "dur": 3.955
+ },
+ {
+  "i": 8,
+  "text": "Click!",
+  "start": 21.609,
+  "dur": 0.527
+ },
+ {
+  "i": 9,
+  "text": "The pump never knew your tank was full.",
+  "start": 22.586,
+  "dur": 1.747
+ },
+ {
+  "i": 10,
+  "text": "It just couldn't breathe.",
+  "start": 24.453,
+  "dur": 1.031
+ }
+]
