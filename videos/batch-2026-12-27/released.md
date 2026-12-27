@@ -18,3 +18,5 @@
 | f6-bearing | 23.3 s | same draft, new media | 2e1c5180-195d-45f6-bfa4-88842cdc57f7 |
 
 When publishing the YouTube drafts: changing the media clears the publish time, so set publishAt and privacyStatus again and check the echo.
+
+08:06Z: f3-nozzle LIVE on both (https://youtube.com/shorts/0tdvu7m9ME0, https://www.instagram.com/reel/DhcZU-KNscj/). f4-golf submitted to YouTube through vidIQ at 08:03Z; YouTube answered rateLimitExceeded three times, vidIQ is still retrying. f5 and f6 not submitted yet.
