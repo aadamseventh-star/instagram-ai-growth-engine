@@ -98,7 +98,7 @@
  {
   "film": "f4-golf",
   "platform": "youtube",
-  "status": "uploaded, private until publish time",
+  "status": "published and verified",
   "remote_id": "30WPSWug0zA",
   "job_id": "6e54156d-decd-422d-b29f-53323f7cc905",
   "attempts": 0,
@@ -114,8 +114,8 @@
  {
   "film": "f4-golf",
   "platform": "instagram",
-  "status": "queued on a verified worker",
-  "remote_id": null,
+  "status": "published and verified",
+  "remote_id": "17982298808935734",
   "job_id": "631c96b6-25c2-462b-8932-06e71f33dbde",
   "attempts": 0,
   "last_check": "2026-12-26T18:10:45+00:00",
@@ -130,7 +130,7 @@
  {
   "film": "f5-space",
   "platform": "youtube",
-  "status": "uploaded, private until publish time",
+  "status": "published and verified",
   "remote_id": "xUgFMx8_Jng",
   "job_id": "4da6fc72-c566-4d09-8e33-eb570e11dd75",
   "attempts": 0,
@@ -146,8 +146,8 @@
  {
   "film": "f5-space",
   "platform": "instagram",
-  "status": "queued on a verified worker",
-  "remote_id": null,
+  "status": "published and verified",
+  "remote_id": "18108435704544560",
   "job_id": "d880098f-44d7-45de-b726-62d48dc7b91f",
   "attempts": 0,
   "last_check": "2026-12-26T18:10:45+00:00",
@@ -162,7 +162,7 @@
  {
   "film": "f6-bearing",
   "platform": "youtube",
-  "status": "uploaded, private until publish time",
+  "status": "published and verified",
   "remote_id": "n01zZCDa0ZA",
   "job_id": "2e8c7e8e-de5f-47d7-808d-8adf09544506",
   "attempts": 0,
@@ -178,8 +178,8 @@
  {
   "film": "f6-bearing",
   "platform": "instagram",
-  "status": "queued on a verified worker",
-  "remote_id": null,
+  "status": "published and verified",
+  "remote_id": "17877507408648348",
   "job_id": "2e1c5180-195d-45f6-bfa4-88842cdc57f7",
   "attempts": 0,
   "last_check": "2026-12-26T18:10:45+00:00",

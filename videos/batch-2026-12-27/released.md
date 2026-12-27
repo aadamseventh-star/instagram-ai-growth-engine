@@ -25,3 +25,5 @@ When publishing the YouTube drafts: changing the media clears the publish time, 
 - f4-golf 30WPSWug0zA, public 10:30Z
 - f5-space xUgFMx8_Jng, public 13:30Z
 - f6-bearing n01zZCDa0ZA, public 16:30Z
+
+17:36Z: all 12 live and verified. Links and numbers in results.md.
