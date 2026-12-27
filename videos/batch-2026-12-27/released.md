@@ -20,3 +20,8 @@
 When publishing the YouTube drafts: changing the media clears the publish time, so set publishAt and privacyStatus again and check the echo.
 
 08:06Z: f3-nozzle LIVE on both (https://youtube.com/shorts/0tdvu7m9ME0, https://www.instagram.com/reel/DhcZU-KNscj/). f4-golf submitted to YouTube through vidIQ at 08:03Z; YouTube answered rateLimitExceeded three times, vidIQ is still retrying. f5 and f6 not submitted yet.
+
+08:47Z, YouTube uploads for films 4 to 6 done through vidIQ (golf on its 7th automatic try):
+- f4-golf 30WPSWug0zA, public 10:30Z
+- f5-space xUgFMx8_Jng, public 13:30Z
+- f6-bearing n01zZCDa0ZA, public 16:30Z

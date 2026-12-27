@@ -98,8 +98,8 @@
  {
   "film": "f4-golf",
   "platform": "youtube",
-  "status": "rendered",
-  "remote_id": null,
+  "status": "uploaded, private until publish time",
+  "remote_id": "30WPSWug0zA",
   "job_id": "6e54156d-decd-422d-b29f-53323f7cc905",
   "attempts": 0,
   "last_check": "2026-12-26T18:10:45+00:00",
@@ -130,8 +130,8 @@
  {
   "film": "f5-space",
   "platform": "youtube",
-  "status": "rendered",
-  "remote_id": null,
+  "status": "uploaded, private until publish time",
+  "remote_id": "xUgFMx8_Jng",
   "job_id": "4da6fc72-c566-4d09-8e33-eb570e11dd75",
   "attempts": 0,
   "last_check": "2026-12-26T18:10:45+00:00",
@@ -162,8 +162,8 @@
  {
   "film": "f6-bearing",
   "platform": "youtube",
-  "status": "rendered",
-  "remote_id": null,
+  "status": "uploaded, private until publish time",
+  "remote_id": "n01zZCDa0ZA",
   "job_id": "2e8c7e8e-de5f-47d7-808d-8adf09544506",
   "attempts": 0,
   "last_check": "2026-12-26T18:10:45+00:00",
