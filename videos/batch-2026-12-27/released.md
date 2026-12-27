@@ -7,3 +7,14 @@
 | f4-golf | NOT YET: Zapier 429 at 17:53Z and 17:55Z. vidIQ draft ebf05834-025e-4921-bc19-3cccc82db196 / 6e54156d-decd-422d-b29f-53323f7cc905, publish after 08:00Z 27 Dec | c1e93607-f19d-41f8-970f-a4755a94ffaf / 60a20986-bed9-45cd-a7b8-489045a465be |
 | f6-bearing | NOT YET. vidIQ draft 506e0c88-a236-4827-98f8-bfd91a852450 / 2e8c7e8e-de5f-47d7-808d-8adf09544506, publish after 08:00Z 27 Dec | 598aea09-7f08-405d-86e4-64820c8af621 / c5de33eb-cc32-4777-a854-fd1651826c66 |
 | f5-space | NOT YET. vidIQ draft e75b20cb-2ebc-4669-9b1b-06e8380bd21b / 4da6fc72-c566-4d09-8e33-eb570e11dd75, publish after 08:00Z 27 Dec | 761a92ff-fc4c-48e6-a9b2-60ef2f139f83 / bfa37512-514a-4739-ab49-68fe42d2dc19 |
+
+## Shorter cuts, 27 Dec 06:55Z (source/tight.py), replacing the media above
+| Film | Length | YouTube | Instagram publication (same post ID) |
+|---|---|---|---|
+| f2-snail | 31.3 s, unchanged | LIVE https://youtube.com/shorts/epTkAmzYJv8 | LIVE https://www.instagram.com/reel/DhcEuRwwHbN/ |
+| f3-nozzle | IG 19.9 s, YT stays 26 s | unchanged, already uploaded | 0800aaa1-5679-49b3-bd09-1e024983c770 |
+| f4-golf | 23.9 s | same draft, new media | 631c96b6-25c2-462b-8932-06e71f33dbde |
+| f5-space | 24.9 s | same draft, new media | d880098f-44d7-45de-b726-62d48dc7b91f |
+| f6-bearing | 23.3 s | same draft, new media | 2e1c5180-195d-45f6-bfa4-88842cdc57f7 |
+
+When publishing the YouTube drafts: changing the media clears the publish time, so set publishAt and privacyStatus again and check the echo.
