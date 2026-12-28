@@ -16,3 +16,18 @@ Comments: 0 on all. YouTube f3 is the original 26 s cut. Films differ in age, to
 
 Links: Instagram DhbtFJ_QYoy, DhcEuRwwHbN, DhcZU-KNscj, Dhct6pPvZZy, DhdCkDtg1Is, DhdXQ8ARY4A.
 Media IDs: 18121286972580054, 18160612876534543, 18096954119506708, 17982298808935734, 18108435704544560, 17877507408648348.
+
+## 24-hour snapshot, 28 Dec 16:46Z
+
+| Film | Age | IG views | likes | shares | saves | watched | skipped | YouTube views | likes |
+|---|---|---|---|---|---|---|---|---|---|
+| f1-bolt | 40 h | 1795 | 22 | 0 | 0 | 63% | 22% | 1434 | 20 |
+| f2-snail | 36 h | 1747 | 9 | 0 | 0 | 81% | 27% | 234 | 5 |
+| f3-nozzle | 33 h | 1563 | 10 | 0 | 1 | 53% | 37% | 3 | 0 |
+| f4-golf | 30 h | 1682 | 12 | 3 | 0 | 66% | 26% | 8 | 1 |
+| f5-space | 27 h | 1938 | 14 | 0 | 1 | 65% | 24% | 2 | 0 |
+| f6-bearing | 24 h | 13349 | 61 | 2 | 2 | 71% | 28% | 3 | 0 |
+
+- Comments: 0 on all. f6 was at 10790 views at 07:43Z, so it was still growing.
+- The other five gained 5 to 43 views on Instagram since the first snapshot.
+- YouTube: the "only the first 2 or 3 Shorts a day get reach" idea does not fit 28 Dec, when five other Shorts got 16, 256, 22, 3 and 6 views in posting order. Cause unknown.
