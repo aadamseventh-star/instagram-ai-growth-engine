@@ -31,3 +31,20 @@ Media IDs: 18121286972580054, 18160612876534543, 18096954119506708, 179822988089
 - Comments: 0 on all. f6 was at 10790 views at 07:43Z, so it was still growing.
 - The other five gained 5 to 43 views on Instagram since the first snapshot.
 - YouTube: the "only the first 2 or 3 Shorts a day get reach" idea does not fit 28 Dec, when five other Shorts got 16, 256, 22, 3 and 6 views in posting order. Cause unknown.
+
+## 72-hour snapshot and close, 30 Dec 16:46Z
+
+| Film | YouTube views | likes | IG comments | IG views |
+|---|---|---|---|---|
+| f1-bolt | 1458 | 20 | 0 | not read |
+| f2-snail | 286 | 5 | 0 | not read |
+| f3-nozzle | 3 | 0 | 0 | not read |
+| f4-golf | 8 | 1 | 0 | not read |
+| f5-space | 2 | 0 | 0 | not read |
+| f6-bearing | 4 | 0 | 0 | not read |
+
+- Instagram views could not be read: vidIQ had 0 credits and today's free claim was already used; Zapier's Instagram connection is not set up. The latest Instagram figures are the 24-hour ones above.
+- YouTube Analytics so far: bolt 73% average viewed, 1 share. Seashell 54%. The rest have too few views to judge.
+- YouTube timing, Shorts from 26 to 29 Dec: 7 of the 8 posted after 18:00 IST got 10 views or fewer (the other got 225). All six Shorts above 900 views since 26 Dec went out between 06:30 and 15:00 IST. A pattern, not proof.
+- Best question and opening: f6, "These balls don't fit. So how did they get in?"
+- Batch closed. Nothing further scheduled.
