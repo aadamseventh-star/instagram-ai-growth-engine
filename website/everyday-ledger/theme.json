@@ -1,0 +1,8 @@
+{"$schema":"https://schemas.wp.org/trunk/theme.json","version":3,
+"settings":{"appearanceTools":true,"useRootPaddingAwareAlignments":false,"layout":{"contentSize":"42rem","wideSize":"60rem"},
+"color":{"defaultPalette":false,"defaultGradients":false,"palette":[{"slug":"paper","name":"Ledger white","color":"#F8FAF6"},{"slug":"ink","name":"Ink","color":"#10201B"},{"slug":"red","name":"Ledger red","color":"#B8301E"},{"slug":"green","name":"Account green","color":"#0E4B3D"},{"slug":"mist","name":"Pale ledger","color":"#DDE9E1"},{"slug":"turmeric","name":"Turmeric","color":"#E9AE2C"},{"slug":"grey","name":"Margin grey","color":"#50605A"}]},
+"typography":{"fluid":true,"defaultFontSizes":false,"fontFamilies":[{"slug":"display","name":"Newsreader Display","fontFamily":"\"Newsreader Display\", \"Newsreader Rupee\", \"Noto Serif Malayalam\", Georgia, serif"},{"slug":"text","name":"Newsreader","fontFamily":"Newsreader, \"Newsreader Rupee\", \"Noto Serif Malayalam\", Georgia, serif"},{"slug":"ui","name":"Instrument Sans","fontFamily":"\"Instrument Sans\", system-ui, sans-serif"}],
+"fontSizes":[{"slug":"small","name":"Small","size":"0.9375rem"},{"slug":"medium","name":"Body","size":"1.25rem"},{"slug":"large","name":"Standfirst","size":"1.5rem"},{"slug":"x-large","name":"Heading","size":"2.25rem"},{"slug":"xx-large","name":"Headline","size":"3.25rem"}]}},
+"styles":{"color":{"background":"var(--wp--preset--color--paper)","text":"var(--wp--preset--color--ink)"},"typography":{"fontFamily":"var(--wp--preset--font-family--text)"}},
+"templateParts":[{"name":"header","title":"Header","area":"header"},{"name":"footer","title":"Footer","area":"footer"}],
+"customTemplates":[{"name":"page-wide","title":"Wide page","postTypes":["page"]}]}

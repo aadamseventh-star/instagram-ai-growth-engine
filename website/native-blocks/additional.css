@@ -1,0 +1,19 @@
+/* Everyday Ledger: additional CSS for the native-block version (Personal plan or higher).
+   Paste into Site Editor > Styles > Additional CSS. Add Newsreader and Instrument Sans in Appearance > Fonts first. */
+body{background:#F8FAF6;color:#10201B;font-family:"Newsreader",Georgia,serif}
+:root .a7n :is(h1,h2,h3,.a7n-see,.a7n-is,.a7n-q),.a7n-head .wp-block-site-title{font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-.012em;text-wrap:balance}
+.a7n-head,.a7n-meta,.a7n-foot,.a7n .wp-block-post-date,.a7n .wp-block-post-terms,.a7n summary{font-family:"Instrument Sans",system-ui,sans-serif}
+.a7n-head{position:sticky;top:0;z-index:10}
+:root .a7n :is(h1,h2,h3) a{text-decoration:none}:root .a7n :is(h1,h2,h3,.a7n-is) a:hover{text-decoration:underline;text-decoration-color:#B8301E;text-decoration-thickness:2px}
+:root .a7n-is a{color:#A32615;text-decoration:none}.a7n summary{cursor:pointer;padding:12px 0;font-size:1.1rem}
+.a7n-pair:hover{background:#DDE9E1}
+:root :focus-visible{outline:3px solid #B8301E;outline-offset:3px}
+@media(min-width:782px){.a7n-see{text-align:right}.a7n-hero .wp-block-post-featured-image img{height:100%}}
+@media(max-width:781px){.a7n-pair .wp-block-column:first-child{padding-bottom:0!important}.a7n-pair .wp-block-column+.wp-block-column{border-left:0!important;padding-top:2px!important}.a7n .a7n-is{font-size:1.15rem!important}.a7n-band .wp-block-column:first-child:empty{display:none}}
+/* Article cards typed with their own colours and rounded corners: keep the words, drop the decoration. */
+.a7n-read [style*="gradient"]{background:#DDE9E1!important;border-radius:0!important;padding:22px 24px!important}
+.a7n-read [style*="gradient"] *{color:#10201B!important;background:none!important;letter-spacing:0!important}
+.a7n-read [style*="border-radius"]{border-radius:0!important}.a7n-read h1{font-size:1.9rem}.a7n-read h2{margin-top:1.7em}
+.a7n-read .wp-block-table{overflow-x:auto}.a7n-read table{font-family:"Instrument Sans",system-ui,sans-serif;font-size:1rem}
+.a7n-read :is(.wp-block-table,figure){max-width:100%}.a7n-read table{display:block;overflow-x:auto}
+.a7n img{max-width:100%;height:auto}
