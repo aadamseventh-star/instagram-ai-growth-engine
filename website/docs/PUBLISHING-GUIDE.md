@@ -1,6 +1,6 @@
 # Publishing guide
 
-1. Choose a template: theory explainer, Kerala analysis, policy investigation, research article, opinion, data story, long essay, Malayalam article, book review or policy recommendations. In the theme they are under **Patterns > Aadam Seventh**. On the native version, copy the blocks from `everyday-ledger/patterns/`.
+1. Choose a template: theory explainer, Kerala analysis, policy investigation, research article, opinion, data story, long essay, Malayalam article, book review or policy recommendations. In the theme they are under **Patterns > Everyday Ledger: article starts**. On the native version, copy the blocks from `everyday-ledger/patterns/`.
 2. Write the headline as "Subject: the rest". The full theme splits it at the colon.
 3. Write the **excerpt** by hand, in one or two sentences. It becomes the summary on lists and in search.
 4. Pick **one main category**, then at most two more.
