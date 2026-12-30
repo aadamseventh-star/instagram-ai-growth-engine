@@ -171,7 +171,7 @@ def limit(x,ceil):
     g=mf(g,2*w+1);g=fftconvolve(np.pad(g,w,'edge'),np.hanning(2*w+1)/np.hanning(2*w+1).sum(),'valid');return x*g[:,None],g
 mix=vo+mus+fx;g=1
 for _ in range(4):
-    y,gr=limit(mix*g,10**(-1.5/20));g*=10**((-14-m.integrated_loudness(y))/20)
-y,gr=limit(mix*g,10**(-1.5/20));os.makedirs(H+'/stems',exist_ok=True)
+    y,gr=limit(mix*g,10**(-3.2/20));g*=10**((-14-m.integrated_loudness(y))/20)
+y,gr=limit(mix*g,10**(-3.2/20));os.makedirs(H+'/stems',exist_ok=True)
 for n_,x in(('VO',vo*g),('MUSIC',mus*g),('SFX',fx*g),('MIX',y)):sf.write(f'{H}/stems/{cut}_{n_}.wav',np.clip(x,-1,1),SR,subtype='PCM_24')
 tp=20*np.log10(np.abs(resample_poly(y,4,1,axis=0)).max());print(cut,LANG,f'{DUR:.1f}s LUFS {m.integrated_loudness(y):.2f} TP {tp:.2f} max limiter GR {20*np.log10(gr.min()):.1f}dB missing VO {miss}');print(' ends',ends)

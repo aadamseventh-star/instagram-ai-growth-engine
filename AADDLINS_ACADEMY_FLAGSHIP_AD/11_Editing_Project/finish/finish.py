@@ -34,7 +34,7 @@ add('Aaddlins_E_English_56s_16x9',A,'E60','16x9',1,('','en'))
 add('Aaddlins_E_English_56s_9x16',B,'E60','9x16',1,('','en'))
 add('Aaddlins_F_Cutdown_15s_Malayalam_9x16',B,'P15','9x16',1,('','ml'));add('Aaddlins_F_Cutdown_15s_Malayalam_16x9',B,'P15','16x9')
 add('Aaddlins_F_Bumper_6s_Malayalam_9x16',B,'P6','9x16');add('Aaddlins_F_Bumper_6s_Malayalam_16x9',B,'P6','16x9')
-J.append(('Aaddlins_G_WhatsApp_30s_Malayalam_9x16_SmallFile',B,'C30','9x16',.667,'ml',27,1.6))
+J.append(('Aaddlins_G_WhatsApp_30s_Malayalam_9x16_SmallFile',B,'C30','9x16',.667,'ml',23,3))
 J=[j for j in J if FLT in j[0]]
 TMP=RD+'/caps';os.makedirs(TMP,exist_ok=True);cards=[]
 for n,fo,c,a,s,x,crf,mr in J:
@@ -42,7 +42,7 @@ for n,fo,c,a,s,x,crf,mr in J:
         w,h=(1920,1080) if a=='16x9' else (1080,1920)
         for k,(t0,t1,tx,i) in enumerate(caps(c,x)):
             if (x=='ml' and i in('L4','L4a','L5','L7','L8','L9','L10')) or i in('E4','E5','E7','E9'):continue   # already on screen as large type
-            cards.append(dict(id=f'{c}_{a}_{x}_{k}',w=w,h=h,text=tx,t=(t0,t1)))
+            cards.append(dict(id=f'{c}_{a}_{x}_{k}',w=w,h=h,text=tx,end=i in('L7','L8','L9','L10','E8'),t=(t0,t1)))
 json.dump(cards,open(TMP+'/jobs.json','w'));
 if cards:sp.check_call(['node',H+'/captions.cjs',TMP+'/jobs.json',TMP])
 def go(j):
@@ -51,7 +51,7 @@ def go(j):
     for k,q in enumerate(cs):
         cmd+=['-i',f"{TMP}/{q['id']}.png"];fg+=f";[v{k}][{k+2}:v]overlay=enable='between(t,{q['t'][0]:.3f},{q['t'][1]-.001:.3f})'[v{k+1}]"
     fg+=f";[v{len(cs)}]"+('scale=720:1280:flags=lanczos,' if s<1 else '')+'format=yuv420p[o]'
-    cmd+=['-filter_complex',fg,'-map','[o]','-map','1:a','-r','24','-fps_mode','cfr','-c:v','libx264','-profile:v','high','-preset','fast','-threads','2','-crf',str(crf),'-maxrate',f'{mr}M','-bufsize',f'{int(mr*2000)}k','-g','48','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv','-c:a','aac','-b:a','96k' if s<1 else '256k','-ar','48000','-ac','2','-movflags','+faststart','-metadata',"title=Aaddlin's Academy",o]
+    cmd+=['-filter_complex',fg,'-map','[o]','-map','1:a','-r','24','-fps_mode','cfr','-c:v','libx264','-profile:v','high','-preset','fast','-threads','2','-crf',str(crf),'-maxrate',f'{mr}M','-bufsize',f'{int(mr*2000)}k','-g','48','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv','-c:a','aac','-aac_coder','fast','-b:a','128k' if s<1 else '256k','-ar','48000','-ac','2','-movflags','+faststart','-metadata',"title=Aaddlin's Academy",o]
     sp.check_call(cmd);return f'{n} {os.path.getsize(o)/1e6:.1f} MB'
 with cf.ThreadPoolExecutor(2) as ex:
     for r in ex.map(go,J):print(r,flush=True)

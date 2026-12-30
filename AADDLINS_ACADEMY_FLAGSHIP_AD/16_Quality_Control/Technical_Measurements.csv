@@ -1,0 +1,24 @@
+file,size_MB,seconds,video,width,height,fps,colour,audio,rate,channels,LUFS,true_peak_dBTP,black_sections,frozen_sections
+Aaddlins_A_Flagship_60s_Malayalam_16x9_1080p_CleanMaster.mp4,62.4,60.0,h264,1920,1080,24/1,bt709,aac,48000,2,-14.0,-2.7,none,50.8333 53.5833 56.125 57.5833
+Aaddlins_A_Flagship_60s_Malayalam_16x9_1080p_English-Subtitles.mp4,45.3,60.0,h264,1920,1080,24/1,bt709,aac,48000,2,-14.0,-2.7,none,48.5 55.4583 56.875
+Aaddlins_A_Flagship_60s_Malayalam_16x9_1080p_Malayalam-Subtitles.mp4,45.3,60.0,h264,1920,1080,24/1,bt709,aac,48000,2,-14.0,-2.7,none,48.5 51.2917 53.6667 55.4583 56.5 58.625
+Aaddlins_A_Flagship_60s_Malayalam_16x9_4K_CleanMaster.mp4,78.3,60.0,h264,3840,2160,24/1,bt709,aac,48000,2,-14.0,-2.7,none,51.125 53.0417 55.5417 57.3333
+Aaddlins_D_ExtendedCut_80s_Malayalam_16x9_CleanMaster.mp4,84.7,80.0,h264,1920,1080,24/1,bt709,aac,48000,2,-14.0,-3.0,none,68.8333 71.5833 73.7083 75 76.7083 78.8333
+Aaddlins_D_ExtendedCut_80s_Malayalam_16x9_English-Subtitles.mp4,61.1,80.0,h264,1920,1080,24/1,bt709,aac,48000,2,-14.0,-3.0,none,66.5 71.2083 74 75.0417 76.9583
+Aaddlins_D_ExtendedCut_80s_Malayalam_16x9_Malayalam-Subtitles.mp4,61.0,80.0,h264,1920,1080,24/1,bt709,aac,48000,2,-14.0,-3.0,none,71.2083 73.6667 75 76.125 78.125
+Aaddlins_E_English_56s_16x9_CleanMaster.mp4,59.0,56.0,h264,1920,1080,24/1,bt709,aac,48000,2,-14.0,-3.1,none,50.125 52.7083 54.6667
+Aaddlins_E_English_56s_16x9_English-Subtitles.mp4,42.6,56.0,h264,1920,1080,24/1,bt709,aac,48000,2,-14.0,-3.1,none,48.9167 50.75 52.6667 54.5417
+Aaddlins_B_InstagramReel_60s_Malayalam_9x16_CleanMaster.mp4,62.6,60.0,h264,1080,1920,24/1,bt709,aac,48000,2,-14.0,-2.7,none,51.25 53.5833 56.5417 58.5417
+Aaddlins_B_InstagramReel_60s_Malayalam_9x16_English-Subtitles.mp4,45.7,60.0,h264,1080,1920,24/1,bt709,aac,48000,2,-14.0,-2.7,none,53.25 57.5833
+Aaddlins_B_InstagramReel_60s_Malayalam_9x16_Malayalam-Subtitles.mp4,45.7,60.0,h264,1080,1920,24/1,bt709,aac,48000,2,-14.0,-2.7,none,51.5833 53.2083 56.375 57.5833
+Aaddlins_C_PerformanceAd_30s_Malayalam_9x16_CleanMaster.mp4,30.3,30.0,h264,1080,1920,24/1,bt709,aac,48000,2,-14.0,-2.6,none,22.3333 25.9167 27.7083 28.7083
+Aaddlins_C_PerformanceAd_30s_Malayalam_9x16_English-Subtitles.mp4,21.9,30.0,h264,1080,1920,24/1,bt709,aac,48000,2,-14.0,-2.6,none,27.9167
+Aaddlins_C_PerformanceAd_30s_Malayalam_9x16_Malayalam-Subtitles.mp4,21.9,30.0,h264,1080,1920,24/1,bt709,aac,48000,2,-14.0,-2.6,none,25.9167 27.7083 28.9167
+Aaddlins_E_English_56s_9x16_CleanMaster.mp4,59.1,56.0,h264,1080,1920,24/1,bt709,aac,48000,2,-14.0,-3.1,none,50 54.7083
+Aaddlins_E_English_56s_9x16_English-Subtitles.mp4,42.9,56.0,h264,1080,1920,24/1,bt709,aac,48000,2,-14.0,-3.1,none,53.5833
+Aaddlins_F_Bumper_6s_Malayalam_16x9_CleanMaster.mp4,5.2,6.0,h264,1920,1080,24/1,bt709,aac,48000,2,-14.0,-2.8,none,none
+Aaddlins_F_Bumper_6s_Malayalam_9x16_CleanMaster.mp4,5.3,6.0,h264,1080,1920,24/1,bt709,aac,48000,2,-14.0,-2.8,none,none
+Aaddlins_F_Cutdown_15s_Malayalam_16x9_CleanMaster.mp4,13.9,15.0,h264,1920,1080,24/1,bt709,aac,48000,2,-14.0,-2.9,none,10.625 13.2083
+Aaddlins_F_Cutdown_15s_Malayalam_9x16_CleanMaster.mp4,14.3,15.0,h264,1080,1920,24/1,bt709,aac,48000,2,-14.0,-2.9,none,13.4167
+Aaddlins_F_Cutdown_15s_Malayalam_9x16_Malayalam-Subtitles.mp4,10.3,15.0,h264,1080,1920,24/1,bt709,aac,48000,2,-14.0,-2.9,none,13.2083
+Aaddlins_G_WhatsApp_30s_Malayalam_9x16_SmallFile.mp4,4.5,30.0,h264,720,1280,24/1,bt709,aac,48000,2,-14.0,-2.7,none,22.2917 23.9583 25.6667 27.6667
