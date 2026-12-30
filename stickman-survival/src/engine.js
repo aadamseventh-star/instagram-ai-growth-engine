@@ -1,3 +1,5 @@
+// eased scales can undershoot zero by a rounding error: clamp radii
+for(const C of [CanvasRenderingContext2D,window.OffscreenCanvasRenderingContext2D].filter(Boolean)){const P=C.prototype,a=P.arc,e=P.ellipse,r=P.roundRect;P.arc=function(x,y,R,...z){return a.call(this,x,y,Math.max(0,R),...z)};P.ellipse=function(x,y,A,B,...z){return e.call(this,x,y,Math.max(0,A),Math.max(0,B),...z)};P.roundRect=function(x,y,w,h,R){return r.call(this,x,y,w,h,Array.isArray(R)?R.map(v=>Math.max(0,v)):Math.max(0,R||0))}}
 // Stateless stickman engine: every frame is a pure function of time.
 const W=1080,H=1920,TAU=Math.PI*2,PI=Math.PI;
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x, lerp=(a,b,k)=>a+(b-a)*k;
@@ -22,7 +24,7 @@ const GRAIN=mk(540,960,c=>{const d=c.createImageData(540,960);for(let i=0;i<d.da
 const MOON=mk(640,640,c=>{c.beginPath();c.arc(320,320,316,0,TAU);c.clip();const q=c.createRadialGradient(260,240,30,320,320,330);q.addColorStop(0,'#fffef6');q.addColorStop(.7,'#eceadf');q.addColorStop(1,'#bfc3cc');c.fillStyle=q;c.fillRect(0,0,640,640);
  for(let i=0;i<70;i++){const a=rnd(i)*TAU,r=Math.pow(rnd(i+90),.6)*300,s=10+rnd(i+200)*70;if(r<150&&s>40)continue;c.fillStyle=`rgba(120,125,140,${.05+rnd(i+9)*.09})`;c.beginPath();c.ellipse(320+Math.cos(a)*r,320+Math.sin(a)*r,s,s*.8,a,0,TAU);c.fill()}});
 const VIG=mk(W,H,c=>{const q=c.createRadialGradient(540,900,520,540,960,1250);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,5,.72)');c.fillStyle=q;c.fillRect(0,0,W,H)});
-function glow(c,s,x,y,r,a=1){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=cl(a);c.drawImage(G[s],x-r,y-r,r*2,r*2);c.restore()}
+function glow(c,s,x,y,r,a=1){c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=cl(a);c.drawImage(G[s],x-r,y-r,r*2,r*2);c.restore()}
 function sky(c,red=0,hor=H){const q=c.createLinearGradient(0,0,0,hor);const m=(a,b)=>`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],red)))})`;q.addColorStop(0,m([4,7,20],[14,5,14]));q.addColorStop(.6,m([12,22,56],[70,14,16]));q.addColorStop(1,m([28,48,100],[170,42,20]));c.fillStyle=q;c.fillRect(-W,-H,W*3,H*4);
  for(let i=0;i<110;i++){c.fillStyle=`rgba(220,230,255,${.15+rnd(i+5)*.6*(1-red)})`;const s=1+rnd(i+77)*2.4;c.fillRect(rnd(i)*W*1.4-W*.2,rnd(i+300)*hor*.85,s,s)}}
 function clouds(c,t,y,red=0){c.save();for(let i=0;i<9;i++){c.globalAlpha=.1;const x=((rnd(i+40)*1800+t*(14+i*3))%1900)-400;c.drawImage(red>.5?G.r:G.b,x-200,y+rnd(i)*360,820,70+rnd(i+3)*60)}c.restore()}

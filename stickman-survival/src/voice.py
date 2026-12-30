@@ -4,7 +4,7 @@ import json,sys,re,glob,difflib,os,numpy as np,soundfile as sf,sherpa_onnx
 from kokoro_onnx import Kokoro
 from scipy.signal import resample_poly
 M,W=sys.argv[1:3];H=os.path.dirname(os.path.abspath(__file__));S=json.load(open(H+'/scripts.json'));os.makedirs(W,exist_ok=True)
-VOICE={'car':('am_michael',1.12),'sand':('am_michael',1.1),'tilly':('af_heart',1.04),'crowd':('am_michael',1.1)}
+VOICE={'car':('am_michael',1.07),'sand':('am_michael',1.05),'tilly':('af_heart',1.0),'crowd':('am_michael',1.05)}
 k=Kokoro(M+'/kokoro-v1.0.onnx',M+'/voices-v1.0.bin');g=lambda p:[f for f in glob.glob(M+'/asr/*/'+p) if 'int8' not in f][0]
 asr=sherpa_onnx.OfflineRecognizer.from_transducer(encoder=g('encoder*'),decoder=g('decoder*'),joiner=g('joiner*'),tokens=g('tokens.txt'),num_threads=4)
 cap=lambda c:c.split('~')[0]
@@ -30,7 +30,7 @@ for v in (sys.argv[3].split(',') if len(sys.argv)>3 else S):
             if f in mp:starts.append(mp[f]);continue
             p=[j for j in mp if j<f];q=[j for j in mp if j>f];x0=(p[-1],mp[p[-1]]) if p else (0,0);x1=(q[0],mp[q[0]]) if q else (L,d)
             starts.append(x0[1]+(x1[1]-x0[1])*(f-x0[0])/max(1,x1[0]-x0[0]))
-        starts[0]=0;gap=.22;D=round((d+gap)*60)/60
+        starts[0]=0;gap=.3;D=round((d+gap)*60)/60
         beats.append(dict(a=round(T,4),d=round(D,4),k=[round(max(0,s-.06),3) for s in starts],c=[cap(c) for c in chs]))
         out.append(np.pad(a,(0,max(0,int(D*sr)-len(a))))[:int(round(D*sr))]);T+=D
         hyp=' '.join(w[0] for w in words)
