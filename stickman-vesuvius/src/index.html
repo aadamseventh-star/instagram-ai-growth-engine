@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:CapSerif;src:url(../assets/Caladea-BoldItalic.ttf)}@font-face{font-family:Inter;font-weight:800;src:url(../assets/Inter-ExtraBold.otf)}body{margin:0;background:#000}canvas{height:100vh;display:block;margin:auto}</style><canvas id=c width=1080 height=1920></canvas><script src=engine.js></script><script src=scenes.js></script><script>
+const ctx=document.getElementById('c').getContext('2d');window.ready=Promise.all([document.fonts.load('italic 700 62px CapSerif','A'),document.fonts.load('800 60px Inter','0')]);
+window.shot=(T,q=.95)=>{frame(ctx,T);return document.getElementById('c').toDataURL('image/jpeg',q).slice(23)};
+if(!location.hash)ready.then(()=>{const t0=performance.now();(function l(){frame(ctx,((performance.now()-t0)/1000)%DUR);requestAnimationFrame(l)})()});
+</script>
