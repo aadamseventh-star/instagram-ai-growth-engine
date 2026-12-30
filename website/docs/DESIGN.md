@@ -20,7 +20,7 @@ Kerala's shop account books have a red margin rule. That rule runs down every pa
 - **Signature section:** The economics of everyday life. "A lottery ticket" on one side, "A tax on hope" on the other.
 
 ## Content written for this project, for the author to check
-Definitions of the 28 theories, the reader questions, reading-path names, 24 article summaries (`proposed-excerpts.csv`) and section notes. No article text was rewritten. The theme changes how old inline styling displays, not what is stored.
+Definitions of the 28 theories, the reader questions, reading-path names, short homepage summaries and section notes. The author's own excerpts were kept. No article text was rewritten. The theme changes how old inline styling displays, not what is stored.
 
 ## Self-critique
 - The author has no photograph; About relies on type. A real portrait would help more than an illustration.

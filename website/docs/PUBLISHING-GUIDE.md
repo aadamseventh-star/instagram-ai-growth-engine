@@ -4,13 +4,13 @@
 2. Write the headline as "Subject: the rest". The full theme splits it at the colon.
 3. Write the **excerpt** by hand, in one or two sentences. It becomes the summary on lists and in search.
 4. Pick **one main category**, then at most two more.
-5. Add a featured image, 1800 × 1200, with alt text that says what it shows.
+5. Always add a featured image, 1800 × 1200 (without one, the top of the homepage has a blank area), with alt text that says what it shows.
 6. Use Heading 2 for sections. The contents list is built from these.
 7. Do not colour text or boxes by hand. Give every figure a source line.
 8. Use link words that say where the link goes, not "here" or "read more".
 
 ## Categories
-Economics 34 · Theory Library 24 · Kerala 21 · Society 11 · Public Policy 10 · Research 2 (main category; most also appear in others). Posts from 2013 to 2020 go in "Early posts, 2013–2020".
+Economics 34 · Theory Library 24 · Kerala 21 · Society 11 · Public Policy 10 · Research 2 (main category; most also appear in others). Posts from 2013 to 2020 are still in Uncategorized.
 
 ## Search
 Verify the site in Google Search Console and Bing. Hand-written descriptions per post need the Premium plan; the excerpt is the free alternative. Nobody can promise a ranking.

@@ -1,6 +1,6 @@
 # Aadam Seventh: website redesign
 
-**Nothing here has been applied to https://aadamseventh.wordpress.com/.** It awaits approval.
+**Live since 30 December 2026** at https://aadamseventh.wordpress.com/, using `native-blocks/` on the Free plan. The fuller `everyday-ledger/` theme is not installed.
 
 | Folder | What it is |
 |---|---|
@@ -23,15 +23,16 @@ Uploading a theme switches on WordPress.com "hosting features". Their support as
 address, and could not say whether old links redirect or whether followers, likes and statistics carry over. Your brief
 rules out a domain change, so do not take that route until WordPress.com support has answered in writing.
 
-It also could not confirm that template edits show to logged-out visitors on Free. Prove that on a throwaway site first.
+Tested on a separate free site, then confirmed on the real one: template edits do show to signed-out visitors on Free.
 
 ## Status
 
 | | |
 |---|---|
-| Implemented in code | Both versions, 10 article templates, illustrations, category map, draft excerpts |
-| Previewed | Full design, privately, with two complete articles; the other articles link to the current site |
-| Tested | See `docs/TESTING.md`. All tests ran on a local copy of WordPress, not on WordPress.com |
-| Proposed, not done | Category changes, excerpts, tagline, featured images, search-engine verification, any change to the live site |
+| Live | Theme Twenty Twenty-Four with the custom header, footer, homepage, article, topic, search, page and 404 layouts; six categories on 102 articles; ten illustrations as featured images; four new pages; tagline |
+| Built, not live | `everyday-ledger/` theme: own fonts, dark mode, idea map, save and continue reading, interactive pieces |
+| Tested | See `docs/TESTING.md`: the full theme on a local copy, the live version on WordPress.com |
+| Not changed | Article text, titles, dates, addresses, author-written excerpts, comments. The 145 posts from 2013 to 2020 stay in Uncategorized |
+| Proposed, not done | Search-engine verification, items under "Next" in the publishing guide |
 | Not built | "Then and Now". Payments and membership: nothing added or activated |
 | Left out on purpose | "Most read" on the homepage: traffic is too low for the ranking to mean anything. "Start here", chosen by hand and labelled so, takes its place |
