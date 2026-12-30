@@ -7,8 +7,12 @@ Only numbers read from the platforms are entered here.
 | 30 Dec 07:17 | Video 1 | YouTube | 17 min | 7 | 0 | 0 |
 | 30 Dec 13:35 | Video 1 | YouTube | 6 h | 176 | 2 | 1 |
 | 30 Dec 13:35 | Video 2 | YouTube | 1 h | 71 | 1 | 0 |
+| 30 Dec 20:12 | Video 1 | YouTube | 13 h | 275 | 2 | 2 |
+| 30 Dec 20:12 | Video 2 | YouTube | 8 h | 916 | 5 | 0 |
+| 30 Dec 20:12 | Video 3 | YouTube | 4 h | 92 | 4 | 0 |
+| 30 Dec 20:12 | Video 4 | YouTube | 42 min | 0 | 0 | 0 |
 
-Instagram numbers were not read at this check, to save free credits for the evening one.
+Instagram numbers were not read at this check, to save free credits. In the evening the free credits were already used, so Instagram views are still unread. Comments at 20:12: Video 1 has 6 including your own replies, the others none.
 
 30 Dec 10:05 IST: Video 1 on YouTube, 110 views after about 3 hours.
 

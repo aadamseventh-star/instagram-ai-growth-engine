@@ -1,6 +1,6 @@
 # Publishing record
 
-Updated 2026-12-30 13:35 IST. Instagram posts wait on vidIQ's server and YouTube holds its own release time, so neither needs this computer.
+Updated 2026-12-30 20:13 IST. All eight are published.
 
 | Video | Platform | Planned (IST) | Actual (IST) | Status | ID | Link |
 |---|---|---|---|---|---|---|
@@ -8,10 +8,10 @@ Updated 2026-12-30 13:35 IST. Instagram posts wait on vidIQ's server and YouTube
 | video1-flip | YouTube | 2026-12-30 07:00 | 2026-12-30 07:00 | PUBLISHED AND VERIFIED | VKj9XCd3ED4 | https://youtube.com/shorts/VKj9XCd3ED4 |
 | video2-queue | Instagram | 2026-12-30 11:00 | 2026-12-30 11:00 | PUBLISHED AND VERIFIED | 71ff306e-00c2-4efb-bb9e-7fe17a0b035f | https://www.instagram.com/reel/Dhj56ktox0p/ |
 | video2-queue | YouTube | 2026-12-30 12:30 | 2026-12-30 12:30 | PUBLISHED AND VERIFIED | SoXxu3EbXVw | https://youtube.com/shorts/SoXxu3EbXVw |
-| video3-wheel | Instagram | 2026-12-30 15:00 |  | SCHEDULED AND VERIFIED | f4f70b44-19f5-4867-b07d-37eaf136125b |  |
-| video3-wheel | YouTube | 2026-12-30 16:00 |  | SCHEDULED AND VERIFIED | iLTM78aLq1I | https://youtube.com/shorts/iLTM78aLq1I |
-| video4-spotlight | Instagram | 2026-12-30 19:00 |  | SCHEDULED AND VERIFIED | 908596a1-4557-4e95-9db9-516a021ca601 |  |
-| video4-spotlight | YouTube | 2026-12-30 19:30 |  | SCHEDULED AND VERIFIED | RHbhf1qmB6Y | https://youtube.com/shorts/RHbhf1qmB6Y |
+| video3-wheel | Instagram | 2026-12-30 15:00 | 2026-12-30 15:00 | PUBLISHED AND VERIFIED | f4f70b44-19f5-4867-b07d-37eaf136125b | https://www.instagram.com/reel/DhkVXzPhCG8/ |
+| video3-wheel | YouTube | 2026-12-30 16:00 | 2026-12-30 16:00 | PUBLISHED AND VERIFIED | iLTM78aLq1I | https://youtube.com/shorts/iLTM78aLq1I |
+| video4-spotlight | Instagram | 2026-12-30 19:00 | 2026-12-30 19:02 | PUBLISHED AND VERIFIED | 908596a1-4557-4e95-9db9-516a021ca601 | https://www.instagram.com/reel/Dhkw43bxKSI/ |
+| video4-spotlight | YouTube | 2026-12-30 19:30 | 2026-12-30 19:30 | PUBLISHED AND VERIFIED | RHbhf1qmB6Y | https://youtube.com/shorts/RHbhf1qmB6Y |
 
 ## Paused for today
 

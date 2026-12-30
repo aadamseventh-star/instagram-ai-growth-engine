@@ -1,6 +1,6 @@
 {
  "note": "Status as of updated_at. Scheduled is not published.",
- "updated_at": "2026-12-30 13:35 IST",
+ "updated_at": "2026-12-30 20:13 IST",
  "publications": [
   {
    "video": "video1-flip",
@@ -80,14 +80,15 @@
    "platform": "Instagram",
    "account": "@unsungresearcher",
    "scheduled_ist": "2026-12-30 15:00",
-   "actual_ist": null,
-   "status": "SCHEDULED AND VERIFIED",
+   "actual_ist": "2026-12-30 15:00",
+   "status": "PUBLISHED AND VERIFIED",
    "publication_id": "f4f70b44-19f5-4867-b07d-37eaf136125b",
    "vidiq_post_id": "f4969553-e31d-432e-ab1f-e7957cc93c56",
-   "url": null,
+   "url": "https://www.instagram.com/reel/DhkVXzPhCG8/",
    "retry_count": 0,
    "error": null,
-   "verified_at": "2026-12-30 05:55 IST"
+   "verified_at": "2026-12-30 20:13 IST",
+   "platform_post_id": "18024108431987896"
   },
   {
    "video": "video3-wheel",
@@ -97,14 +98,14 @@
    "platform": "YouTube",
    "account": "Aadam Seventh, UCThJbK3itKDF31XvyN6oaDw",
    "scheduled_ist": "2026-12-30 16:00",
-   "actual_ist": null,
-   "status": "SCHEDULED AND VERIFIED",
+   "actual_ist": "2026-12-30 16:00",
+   "status": "PUBLISHED AND VERIFIED",
    "publication_id": "iLTM78aLq1I",
    "vidiq_post_id": null,
    "url": "https://youtube.com/shorts/iLTM78aLq1I",
    "retry_count": 0,
    "error": null,
-   "verified_at": "2026-12-30 10:05 IST"
+   "verified_at": "2026-12-30 20:13 IST"
   },
   {
    "video": "video4-spotlight",
@@ -114,14 +115,15 @@
    "platform": "Instagram",
    "account": "@unsungresearcher",
    "scheduled_ist": "2026-12-30 19:00",
-   "actual_ist": null,
-   "status": "SCHEDULED AND VERIFIED",
+   "actual_ist": "2026-12-30 19:02",
+   "status": "PUBLISHED AND VERIFIED",
    "publication_id": "908596a1-4557-4e95-9db9-516a021ca601",
    "vidiq_post_id": "d7ca9b94-99e0-4663-a4cd-084adef8893c",
-   "url": null,
+   "url": "https://www.instagram.com/reel/Dhkw43bxKSI/",
    "retry_count": 0,
    "error": null,
-   "verified_at": "2026-12-30 05:41 IST"
+   "verified_at": "2026-12-30 20:13 IST",
+   "platform_post_id": "18001250955073744"
   },
   {
    "video": "video4-spotlight",
@@ -131,14 +133,14 @@
    "platform": "YouTube",
    "account": "Aadam Seventh, UCThJbK3itKDF31XvyN6oaDw",
    "scheduled_ist": "2026-12-30 19:30",
-   "actual_ist": null,
-   "status": "SCHEDULED AND VERIFIED",
+   "actual_ist": "2026-12-30 19:30",
+   "status": "PUBLISHED AND VERIFIED",
    "publication_id": "RHbhf1qmB6Y",
    "vidiq_post_id": null,
    "url": "https://youtube.com/shorts/RHbhf1qmB6Y",
    "retry_count": 0,
    "error": null,
-   "verified_at": "2026-12-30 10:05 IST"
+   "verified_at": "2026-12-30 20:13 IST"
   }
  ]
 }
