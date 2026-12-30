@@ -12,3 +12,5 @@
 GitHub Actions: the "Daily Shorts" workflow in `built-that-way-shorts` runs at 07:00 IST but has had no content since 23 December, so it fails before its upload step. It was left alone.
 
 Not reachable from here: Meta Business Suite's own scheduler, any n8n server, and scheduled jobs on your own computer.
+
+**10:03 IST:** Zapier accepted uploads again on the seventh try for Video 2, then took Videos 3 and 4. The three vidIQ YouTube drafts are now duplicates and must not be published.

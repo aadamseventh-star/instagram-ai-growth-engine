@@ -1,6 +1,6 @@
 {
  "note": "Status as of updated_at. Scheduled is not published.",
- "updated_at": "2026-12-30 07:18 IST",
+ "updated_at": "2026-12-30 10:05 IST",
  "publications": [
   {
    "video": "video1-flip",
@@ -63,13 +63,13 @@
    "account": "Aadam Seventh, UCThJbK3itKDF31XvyN6oaDw",
    "scheduled_ist": "2026-12-30 12:30",
    "actual_ist": null,
-   "status": "QUALITY VERIFIED",
-   "publication_id": null,
-   "vidiq_post_id": "bcc16bcd-3581-4ec5-8c08-833e80182f63",
-   "url": null,
+   "status": "SCHEDULED AND VERIFIED",
+   "publication_id": "SoXxu3EbXVw",
+   "vidiq_post_id": null,
+   "url": "https://youtube.com/shorts/SoXxu3EbXVw",
    "retry_count": 6,
-   "error": "Not on YouTube yet. Zapier throttled every attempt; vidIQ's limit resets at 13:30 IST",
-   "verified_at": null
+   "error": null,
+   "verified_at": "2026-12-30 10:05 IST"
   },
   {
    "video": "video3-wheel",
@@ -97,13 +97,13 @@
    "account": "Aadam Seventh, UCThJbK3itKDF31XvyN6oaDw",
    "scheduled_ist": "2026-12-30 16:00",
    "actual_ist": null,
-   "status": "QUALITY VERIFIED",
-   "publication_id": null,
-   "vidiq_post_id": "2be2bccc-1992-4c6a-bce2-8e4ed21de54f",
-   "url": null,
+   "status": "SCHEDULED AND VERIFIED",
+   "publication_id": "iLTM78aLq1I",
+   "vidiq_post_id": null,
+   "url": "https://youtube.com/shorts/iLTM78aLq1I",
    "retry_count": 0,
-   "error": "Not on YouTube yet. Waiting for vidIQ's upload limit to reset at 13:30 IST",
-   "verified_at": null
+   "error": null,
+   "verified_at": "2026-12-30 10:05 IST"
   },
   {
    "video": "video4-spotlight",
@@ -131,13 +131,13 @@
    "account": "Aadam Seventh, UCThJbK3itKDF31XvyN6oaDw",
    "scheduled_ist": "2026-12-30 19:30",
    "actual_ist": null,
-   "status": "QUALITY VERIFIED",
-   "publication_id": null,
-   "vidiq_post_id": "cb01a992-76c3-4d45-9a61-9439589c62e2",
-   "url": null,
+   "status": "SCHEDULED AND VERIFIED",
+   "publication_id": "RHbhf1qmB6Y",
+   "vidiq_post_id": null,
+   "url": "https://youtube.com/shorts/RHbhf1qmB6Y",
    "retry_count": 0,
-   "error": "Not on YouTube yet. Waiting for vidIQ's upload limit to reset at 13:30 IST",
-   "verified_at": null
+   "error": null,
+   "verified_at": "2026-12-30 10:05 IST"
   }
  ]
 }
