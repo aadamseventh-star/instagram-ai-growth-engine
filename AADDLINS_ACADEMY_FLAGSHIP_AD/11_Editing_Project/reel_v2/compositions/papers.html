@@ -1,0 +1,23 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden}
+.ti{z-index:3;position:absolute;left:60px;width:960px;text-align:center;font-family:Anek,Gab;font-weight:700;line-height:1.22;white-space:nowrap}.b{font-weight:800}.sub{display:var(--mlsub);font:600 40px/1.4 Fig,Anek;margin-top:14px;opacity:.86}.en{display:var(--en);font:600 44px/1.3 Fig;margin-top:14px}
+.bg{position:absolute;inset:0}.card{position:absolute;background:#fffefa;border-radius:34px;box-shadow:0 34px 80px rgba(18,52,48,.28),0 4px 12px rgba(18,52,48,.12);overflow:hidden}.card img,.im{display:block;width:100%}#pp-bg{background:radial-gradient(circle at 50% 55%,#23504a,#16302c 70%)}.pr{left:100px;width:880px;height:330px;padding:14px 0 0 26px}.pr img{width:800px}#pp-st{position:absolute;inset:0}#pp-next{background:linear-gradient(#f8efdf,#f6dfb4)}
+</style>
+<div id="root" data-composition-id="papers" data-width="1080" data-height="1920">
+<div class="bg" id="pp-bg"></div><div class="ti" style="top:290px;color:#FFFEFA"><div id="pp1" style="font-size:92px">മുൻവർഷ</div><div id="pp2" class="b" style="font-size:102px">ചോദ്യപേപ്പറുകൾ</div><div id="pp3" class="sub">17 Degree Level പേപ്പറുകൾ · 2021–2026</div><div class="en">Previous papers, with the official keys</div></div><div id="pp-st" data-layout-allow-overflow data-layout-allow-occlusion><div class="card pr" id="pp-r2021" style="top:640px;border-left:22px solid #db8468"><img src="assets/ui/r2021.png"></div><div class="card pr" id="pp-r2022" style="top:782px;border-left:22px solid #62a6af"><img src="assets/ui/r2022.png"></div><div class="card pr" id="pp-r2023" style="top:924px;border-left:22px solid #e2bb5e"><img src="assets/ui/r2023.png"></div><div class="card pr" id="pp-r2024" style="top:1066px;border-left:22px solid #12876e"><img src="assets/ui/r2024.png"></div><div class="card pr" id="pp-r2025" style="top:1208px;border-left:22px solid #a94e36"><img src="assets/ui/r2025.png"></div><div class="card pr" id="pp-r2026" style="top:1350px;border-left:22px solid #f3c766"><img src="assets/ui/r2026.png"></div></div><div class="bg" id="pp-next" data-layout-ignore></div>
+</div>
+<script>
+{const tl=gsap.timeline({paused:true}),S=32.45,A=t=>Math.max(0,+(t-S).toFixed(3));
+const ft=(q,a,{now=1,...b},at,d,ease='power3.out')=>tl.fromTo(q,a,{...b,duration:d,ease,immediateRender:!!now},A(at)); // now:0 = a later move on something already on screen
+ft("#pp1",{opacity:0,y:50},{opacity:1,y:0},32.62,.32);ft("#pp2",{opacity:0,y:70,scale:.9},{opacity:1,y:0,scale:1},33.1,.4,"back.out(1.5)");ft("#pp3",{opacity:0},{opacity:1},33.7,.3,"none");
+ft("#pp-r2021",{x:-900,y:-420,rotation:-18,scale:1.25},{x:0,y:0,rotation:-2.2,scale:1},32.51,.27,"power2.in");ft("#pp-r2021",{y:0},{y:10,now:0,yoyo:true,repeat:1},32.78,.06,"power1.out");ft("#pp-r2021",{x:0,y:0,rotation:-2.2},{y:-2300,rotation:-8.8,now:0},35.67,.3,"power3.in");
+ft("#pp-r2022",{x:900,y:-420,rotation:18,scale:1.25},{x:0,y:0,rotation:1.6,scale:1},32.71,.27,"power2.in");ft("#pp-r2022",{y:0},{y:10,now:0,yoyo:true,repeat:1},32.980000000000004,.06,"power1.out");ft("#pp-r2022",{x:0,y:0,rotation:1.6},{y:-2300,rotation:6.4,now:0},35.64,.3,"power3.in");
+ft("#pp-r2023",{x:-900,y:-420,rotation:-18,scale:1.25},{x:0,y:0,rotation:-1.2,scale:1},32.89,.27,"power2.in");ft("#pp-r2023",{y:0},{y:10,now:0,yoyo:true,repeat:1},33.160000000000004,.06,"power1.out");ft("#pp-r2023",{x:0,y:0,rotation:-1.2},{y:-2300,rotation:-4.8,now:0},35.61000000000001,.3,"power3.in");
+ft("#pp-r2024",{x:900,y:-420,rotation:18,scale:1.25},{x:0,y:0,rotation:2.0,scale:1},33.05,.27,"power2.in");ft("#pp-r2024",{y:0},{y:10,now:0,yoyo:true,repeat:1},33.32,.06,"power1.out");ft("#pp-r2024",{x:0,y:0,rotation:2.0},{y:-2300,rotation:8.0,now:0},35.580000000000005,.3,"power3.in");
+ft("#pp-r2025",{x:-900,y:-420,rotation:-18,scale:1.25},{x:0,y:0,rotation:-1.5,scale:1},33.19,.27,"power2.in");ft("#pp-r2025",{y:0},{y:10,now:0,yoyo:true,repeat:1},33.46,.06,"power1.out");ft("#pp-r2025",{x:0,y:0,rotation:-1.5},{y:-2300,rotation:-6.0,now:0},35.550000000000004,.3,"power3.in");
+ft("#pp-r2026",{x:900,y:-420,rotation:18,scale:1.25},{x:0,y:0,rotation:0,scale:1},33.309999999999995,.27,"power2.in");ft("#pp-r2026",{y:0},{y:10,now:0,yoyo:true,repeat:1},33.58,.06,"power1.out");ft("#pp-r2026",{x:0,y:0,rotation:0},{y:-2300,rotation:0,now:0},35.52,.3,"power3.in");
+ft("#pp-st",{scale:1},{scale:1.035},33.6,1.9,"sine.inOut");ft(".ti",{y:0},{y:-900,now:0},35.55,.3,"power3.in");ft("#pp-next",{y:1930},{y:0},35.62,.33,"power3.inOut");
+tl.set({},{},3.5);window.__timelines["papers"]=tl}
+</script>
+</template>

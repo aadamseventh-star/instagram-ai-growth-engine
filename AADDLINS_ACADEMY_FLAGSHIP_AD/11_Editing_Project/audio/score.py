@@ -7,7 +7,7 @@ H=os.path.dirname(os.path.abspath(__file__));SR=48000;cut=sys.argv[1]
 C=json.loads(subprocess.check_output(['node','--input-type=module','-e',f"import('{H}/../film/cuts.js').then(m=>console.log(JSON.stringify(m.CUTS['{cut}'])))"]))
 LANG='en' if C.get('lang')=='en' else 'ml';RG=np.random.default_rng(2027)
 st=[];a=0
-for s in C['scenes']:st.append((s['s'],a,s['d'],s.get('o',0),s.get('k',1)));a+=s['d']
+for s in C['scenes']:st.append(('hook' if s['s']=='open' else s['s'],a,s['d'],s.get('o',0),s.get('k',1)));a+=s['d']
 DUR=a;N=int(round(DUR*SR))
 hz=lambda m:440*2**((m-69)/12)
 T=lambda d:np.arange(int(d*SR))/SR
@@ -72,8 +72,8 @@ for i,(s,t,d,o,k) in enumerate(st):
     L=lambda u:t+(u-o)/k                     # scene time -> film time
     inn=lambda u:o<=u<o+d*k
     nb=max(1,round(d/.667));b=d/nb
-    if s in('hook','lone','bus','kitchen','papers','windows'):
-        F.add(noise(d+.8,500,7500)*np.minimum(1,T(d+.8)/.4)*np.clip((d+.8-T(d+.8))/.8,0,1),t,{'hook':.020,'lone':.05,'bus':.026,'kitchen':.034,'papers':.018,'windows':.034}[s],-.2,.1)
+    if s in('hook','lone','bus','kitchen','papers','windows','time'):
+        F.add(noise(d+.8,500,7500)*np.minimum(1,T(d+.8)/.4)*np.clip((d+.8-T(d+.8))/.8,0,1),t,{'hook':.020,'lone':.05,'bus':.026,'kitchen':.034,'papers':.018,'windows':.034,'time':.02}[s],-.2,.1)
         F.add(noise(d+.8,150,900)*np.minimum(1,T(d+.8)/.4)*np.clip((d+.8-T(d+.8))/.8,0,1),t,{'lone':.055}.get(s,.03),.25,.1)
         for j in range(int(d*(16 if s in('lone','kitchen','windows') else 7))):
             q=T(.05);F.add(np.sin(2*np.pi*(1500+2600*RG.random())*q)*np.exp(-q*130),t+RG.random()*d,.012*RG.random()+.004,RG.random()*2-1,.5)
@@ -83,14 +83,21 @@ for i,(s,t,d,o,k) in enumerate(st):
                 q=T(.06);F.add((np.sin(2*np.pi*(2350 if j%2 else 1900)*q)*np.exp(-q*150)+noise(.06,2500,9000)*np.exp(-q*300)*.7),L(j+.8 if s=='hook' else j),.16 if s=='hook' and 1.6<j+.8<3.4 else .075,.45,.22)
     if s=='hook':
         for u,g in((.50,.5),(.67,.24),(.77,.12)):
-            if inn(u):q=T(.12);F.add((np.sin(2*np.pi*820*q)+.6*np.sin(2*np.pi*1730*q))*np.exp(-q*55)+noise(.12,900,5000)*np.exp(-q*160)*.6,L(u),g*.62,.1,.25)
+            if inn(u) and not C.get('fx'):q=T(.12);F.add((np.sin(2*np.pi*820*q)+.6*np.sin(2*np.pi*1730*q))*np.exp(-q*55)+noise(.12,900,5000)*np.exp(-q*160)*.6,L(u),g*.62,.1,.25)
         q=T(1);r=noise(1,700,3000)*(.5+.5*np.sign(np.sin(2*np.pi*13*q*(1-.35*q))))*np.exp(-q*3)
         if inn(.8):F.add(r,L(.8),.05,.05,.2)
-        chord([38,50,57,62,65] if d>4 else [35,54,59,62,66],t+.2,d-.2,.42,2)
+        if i and names[i-1]=='hook':continue
+        for n_ in st[i+1:]:
+            if n_[0]!='hook':break
+            d+=n_[2]
+        chord([38,50,57,62,65] if d>4 else [35,54,59,62,66],t+(0 if C.get('fx') else .2),d-.2,.42,.5 if C.get('fx') else 2)
         if d>4:
             for u,m in((.95,69),(2.0,65),(3.0,64),(4.1,62)):M.add(piano(m,4,.42),t+u*d/5.6,.8,-.1,.5)
-    if s in('lone','bus','kitchen','windows','papers'):
-        ch={'lone':[35,54,59,62,66],'bus':G,'kitchen':Em,'windows':Bm,'papers':[33,57,62,64,69]}[s];chord(ch,t,d,.62,.6)
+    if s=='time':
+        for j in range(int(d/.12)):
+            q=T(.05);F.add((np.sin(2*np.pi*(2350 if j%2 else 1900)*q)*np.exp(-q*150)+noise(.05,2500,9000)*np.exp(-q*300)*.7),t+j*.12,.07+.05*j/(d/.12),.3*(-1)**j,.2)
+    if s in('lone','bus','kitchen','windows','papers','time'):
+        ch={'time':Fm,'lone':[35,54,59,62,66],'bus':G,'kitchen':Em,'windows':Bm,'papers':[33,57,62,64,69]}[s];chord(ch,t,d,.62,.6)
         for j in range(nb):M.add(piano([ch[2],ch[4],ch[3],ch[4]][j%4]+(12 if j%4==3 else 0),3,.38),t+j*b,.62,.25*(-1)**j,.45)
     if s=='lone' and d>1.8:M.add(flute([(66,1.2),(69,.8),(71,1.6)],.62,.7),t+.25,.62,.2,.6)
     if s=='windows':M.add(flute([(74,1.5),(73,.5),(71,1),(69,2)],.7,.8),t+.3,.6,.2,.6)
@@ -116,7 +123,7 @@ for i,(s,t,d,o,k) in enumerate(st):
         chord([31,55,62,67,69],t,d,.7,.4,1300)
         for j in range(nb*2):M.add(pluck([62,69,74,76][j%4],1.4,.4+.4*j/nb/2),t+j*b/2,.75,.3*(-1)**j,.3)
         F.add(swell(.9,400,4500,.8),t+d-.75,.10,0,.3)
-    if s=='demo':
+    if s in('demo','ui'):
         n=max(8,round(d/.6));b=d/n;cs=[Dn,G,Bm,A];seg=n//4
         for j in range(4):chord(cs[j],t+j*seg*b,(seg if j<3 else n-3*seg)*b,.55,.25,1500)
         for j in range(n*2):
@@ -125,11 +132,13 @@ for i,(s,t,d,o,k) in enumerate(st):
             elif j%8 in(3,7):M.add(tabla(392,.6),u,.7,.25,.2)
             if j%4==0:M.add(filt(pluck(c[0]+(12 if c[0]<34 else 0),1.2,.9),420),u,1.6,0,.05)
         M.add(flute([(74,1.5),(76,.5),(78,2),(76,1),(74,1),(71,2),(0,1),(73,1),(76,1),(69,2)],b,.7),t+2*b,.42,.15,.5)
+        if s=='ui':continue
         for u in(2.3,4.3,5.9,8.2):F.add(swell(.42,700,7000,.55),L(u)-.2,.17,.2,.25)
         q=T(.09);F.add((np.sin(2*np.pi*620*q)*np.exp(-q*60)+noise(.09,1500,8000)*np.exp(-q*220)*.5),L(.80),.30,.5,.12)
     if s=='relay':
         chord(G,t,d*.42,.55,.3,1100);chord([33,57,62,64,69],t+d*.42,d*.58,.62,.3,1400)
-        q=T(.09);F.add((np.sin(2*np.pi*620*q)*np.exp(-q*60)+noise(.09,1500,8000)*np.exp(-q*220)*.5),L(.44),.30,.5,.12)
+        if C.get('fx'):F.add(filt(np.sin(2*np.pi*196*T(.4))*np.exp(-T(.4)*11),900),L(.62),.13,.2,.3)
+        else:q=T(.09);F.add((np.sin(2*np.pi*620*q)*np.exp(-q*60)+noise(.09,1500,8000)*np.exp(-q*220)*.5),L(.44),.30,.5,.12)
         q=T(.4);F.add(np.sin(2*np.pi*196*q)*np.exp(-q*11)+.5*np.sin(2*np.pi*185*q)*np.exp(-q*11),L(.62),.13,.4,.3);F.add(swell(.4,700,6000,.55),L(1.25)-.18,.13,.4,.2)
         for j,m in enumerate(MOT):M.add(bell(m,3,1),L(1.55+j*.42),1,-.5+.2*j,.5);M.add(piano(m,2.6,.6),L(1.55+j*.42),.9,-.4+.15*j,.4);M.add(drum(66,.4,.55,40),L(1.55+j*.42),.6)
     if s in('morning','dawn'):
@@ -151,6 +160,14 @@ for i,(s,t,d,o,k) in enumerate(st):
         if d>8:
             for j,u in enumerate(np.arange(3.0,d-2.4,1.35)):M.add(piano([62,69,74,78,76,74][j%6],4,.4),t+u,.62,.25*(-1)**j,.5)
             M.add(bell(86,4,.5),t+d-3.0,.8,.2,.6);chord([43,55,62,66,71],t+d*.42,d*.2,.35,1.2,900);chord([38,57,62,66,69],t+d*.62,d*.30,.55,1.2,900)
+for k_,t_,g_ in C.get('fx',[]):   # hand-placed effects, one per visible action
+    q=T(.12)
+    if k_=='drop':F.add((np.sin(2*np.pi*820*q)+.6*np.sin(2*np.pi*1730*q))*np.exp(-q*55)+noise(.12,900,5000)*np.exp(-q*160)*.6,t_,g_*.62,.1,.25)
+    if k_=='tap':q=T(.09);F.add((np.sin(2*np.pi*620*q)*np.exp(-q*60)+noise(.09,1500,8000)*np.exp(-q*220)*.5),t_,.34*g_,0,.12)
+    if k_=='pop':q=T(.16);F.add(np.sin(2*np.pi*(520*q+900*q*q))*np.exp(-q*28)*np.minimum(1,q*400),t_,.2*g_,.1,.3)
+    if k_=='card':q=T(.14);F.add(noise(.14,500,4200)*np.exp(-q*42)+np.sin(2*np.pi*140*q)*np.exp(-q*38)*.9,t_,.2*g_,.35*(-1)**int(t_*10),.15)
+    if k_=='whoosh':F.add(swell(.5,500,6500,.6),t_-.3,.17*g_,-.2,.25)
+    if k_=='stamp':F.add(filt(noise(.5,60,900)*np.exp(-T(.5)*12)+np.sin(2*np.pi*62*T(.5))*np.exp(-T(.5)*9),1200),t_,.5*g_,0,.4)
 ir=IR();mus,fx=M.out(ir),F.out(ir);fade=np.ones(N);n=int(min(1.6,DUR*.12)*SR);fade[-n:]=np.cos(np.linspace(0,np.pi/2,n))**1.5;mus*=fade[:,None];fx*=fade[:,None]
 # ---- narration
 V=Bus();miss=[];ends=[]

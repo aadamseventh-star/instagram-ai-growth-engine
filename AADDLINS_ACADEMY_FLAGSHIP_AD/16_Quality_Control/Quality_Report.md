@@ -40,6 +40,13 @@
 - Audio peaks exceeded the limit after MP4 compression; the mix was given more headroom.
 - The first "4K" export was really 1080p. It was deleted and rendered again at true 3840 × 2160.
 
+**Pass 3, extended Reel re-edit (version B2)**
+- The hook question is on screen from the first frame, and the narration appears word by word in large type instead of small boxed captions.
+- Product screens now fill the frame, each with its own action, instead of four similar phone shots.
+- The end card builds for 10 seconds instead of holding still for 13.
+- Text kept inside Instagram's safe area; the automatic layout check reports no errors.
+- The red cross on the wrong answer, the yellow highlight, the coloured paper tabs and the green "88 ദിവസം" card are graphics added for the film. The questions, papers, news item and timetable are real captures.
+
 ## Seven viewpoints
 
 These are my own judgements from each point of view, not feedback from real people.

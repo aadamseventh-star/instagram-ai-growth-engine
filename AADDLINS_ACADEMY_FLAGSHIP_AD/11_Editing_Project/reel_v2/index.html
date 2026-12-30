@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ml" data-resolution="portrait" data-composition-variables='[{"id":"en","type":"enum","label":"English lines","default":"none","options":[{"value":"none","label":"Off"},{"value":"block","label":"On"}]},{"id":"mlsub","type":"enum","label":"Malayalam sub-lines","default":"block","options":[{"value":"none","label":"Off"},{"value":"block","label":"On"}]}]'>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920"><script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:Anek;src:url('assets/fonts/anek-malayalam.woff2');font-weight:100 800}
+@font-face{font-family:Gab;src:url('assets/fonts/gabarito.woff2');font-weight:400 900}
+@font-face{font-family:Fig;src:url('assets/fonts/figtree.woff2');font-weight:300 900}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#07141b}
+#main{position:relative;width:1080px;height:1920px;overflow:hidden}#plates{position:absolute;inset:0;z-index:1}#plates video{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+#scrim{position:absolute;inset:0;z-index:2;opacity:0;background:linear-gradient(rgba(5,20,27,.86) 0,rgba(5,20,27,.72) 400px,rgba(5,20,27,.34) 640px,rgba(5,20,27,0) 860px)}#dip{opacity:0;position:absolute;inset:0;z-index:3;background:#07141b}#warm{opacity:0;position:absolute;inset:0;z-index:3;background:#ffe2b8}
+</style></head><body>
+<div id="main" data-composition-id="main" data-start="0" data-duration="69.6" data-width="1080" data-height="1920">
+<div id="plates" data-layout-allow-overflow><video id="plate-a" class="clip" src="assets/plate_a.mp4" muted playsinline data-start="0" data-duration="28.6" data-track-index="0"></video><video id="plate-b" class="clip" src="assets/plate_b.mp4" muted playsinline data-start="45.6" data-duration="13.3" data-track-index="0"></video></div>
+<div id="scrim" data-layout-ignore></div><div id="dip" data-layout-ignore></div><div id="warm" data-layout-ignore></div>
+<div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="59" data-track-index="9" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:20"></div>
+<div id="mock" data-composition-id="mock" data-composition-src="compositions/mock.html" data-start="28.5" data-duration="4.0" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+<div id="papers" data-composition-id="papers" data-composition-src="compositions/papers.html" data-start="32.45" data-duration="3.5" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="affairs" data-composition-id="affairs" data-composition-src="compositions/affairs.html" data-start="35.9" data-duration="3.25" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+<div id="planner" data-composition-id="planner" data-composition-src="compositions/planner.html" data-start="38.85" data-duration="4.1" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="together" data-composition-id="together" data-composition-src="compositions/together.html" data-start="42.85" data-duration="2.8" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:7"></div>
+<div id="wrong" data-composition-id="wrong" data-composition-src="compositions/wrong.html" data-start="45.6" data-duration="1.75" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="58.4" data-duration="11.2" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:8"></div>
+<audio id="mix" src="assets/mix.wav" data-start="0" data-duration="69.6" data-track-index="1" data-volume="1"></audio>
+</div>
+<script>
+const tl=gsap.timeline({paused:true}),P="#plates",ft=(q,a,b,at,d,ease)=>tl.fromTo(q,a,{...b,duration:d,ease,immediateRender:false},at);
+tl.set(P,{scale:1,x:0,y:0,rotation:0,transformOrigin:"540px 960px"},0);gsap.set("#scrim",{opacity:1});
+// pencil lands: a small knock on the picture
+ft(P,{y:0},{y:14,yoyo:true,repeat:1},2.16,.05,"power2.out");ft(P,{scale:1.03},{scale:1},2.13,.3,"power2.out");
+// whip into the bus
+ft(P,{x:0,scale:1,filter:"blur(0px)"},{x:-190,scale:1.36,filter:"blur(14px)"},4.55,.15,"power2.in");ft(P,{x:190,scale:1.36,filter:"blur(14px)"},{x:0,scale:1,filter:"blur(0px)"},4.7,.28,"power3.out");
+// step back from one window to the row of windows
+ft(P,{scale:1.18,transformOrigin:"540px 900px"},{scale:1},9.6,.45,"power3.out");
+// push at the clock as the hours run out, then drop to the one lit house
+ft(P,{scale:1,transformOrigin:"540px 1370px"},{scale:1.5,filter:"blur(8px)"},15.95,.25,"power3.in");ft(P,{scale:1.12,transformOrigin:"540px 1370px",filter:"blur(8px)"},{scale:1,filter:"blur(0px)"},16.2,.3,"power3.out");
+// the first paper covers the lens
+ft(P,{scale:1.12,transformOrigin:"540px 960px"},{scale:1},18.3,.35,"power3.out");
+ft("#dip",{opacity:0},{opacity:1},21.68,.21,"power1.in");ft("#dip",{opacity:1},{opacity:0},21.92,.5,"power1.out");
+ft("#dip",{opacity:0},{opacity:.9},26.24,.15,"power1.in");ft("#dip",{opacity:.9},{opacity:0},26.42,.3,"power1.out");
+ft("#scrim",{opacity:1},{opacity:0},26.2,.2,"none");
+// into the phone
+ft(P,{scale:1,rotation:0,transformOrigin:"540px 960px"},{scale:2.7,rotation:-14},28.12,.46,"power3.in");tl.set(P,{scale:1,rotation:0},28.62);
+tl.set("#scrim",{opacity:.0},45);ft("#scrim",{opacity:0},{opacity:.55},46.0,.2,"none");
+ft("#warm",{opacity:0},{opacity:.85},50.6,.19,"power1.in");ft("#warm",{opacity:.85},{opacity:0},50.8,.45,"power1.out");tl.set("#scrim",{opacity:.95},50.8);
+ft("#warm",{opacity:0},{opacity:.8},53.72,.17,"power1.in");tl.set("#scrim",{opacity:0},53.88);ft("#warm",{opacity:.8},{opacity:0},53.9,.4,"power1.out");
+tl.set({},{},69.6);window.__timelines["main"]=tl;
+</script></body></html>

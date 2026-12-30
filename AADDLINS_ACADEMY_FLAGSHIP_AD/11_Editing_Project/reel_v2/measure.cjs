@@ -1,0 +1,4 @@
+// measures each line of type once, so gen.py can fit it to the safe width
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage();const f=n=>`data:font/woff2;base64,${fs.readFileSync(__dirname+'/assets/fonts/'+n+'.woff2','base64')}`;
+await p.setContent(`<style>@font-face{font-family:A;src:url(${f('anek-malayalam')});font-weight:100 800}@font-face{font-family:G;src:url(${f('gabarito')});font-weight:400 900}span{font:800 100px A,G;white-space:nowrap}</style><span id=s>ക?</span>`);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
+const L=JSON.parse(fs.readFileSync(__dirname+'/lines.json'));fs.writeFileSync(__dirname+'/widths.json',JSON.stringify(await p.evaluate(L=>Object.fromEntries(L.map(t=>{s.textContent=t;return[t,Math.round(s.getBoundingClientRect().width)]})),L)));await b.close()})()

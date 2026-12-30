@@ -10,6 +10,8 @@
 | English narration | Kokoro v1.0 through sherpa-onnx | Apache 2.0 | Keep the notice |
 | Three.js 0.170 | npm | MIT, licence included | Keep the notice |
 | Anek Malayalam, Gabarito, Figtree | Font files used by your site | SIL Open Font License | Keep the notice |
+| HyperFrames 0.10.82 | heygen-com/hyperframes, used to build the extended Reel | Apache 2.0 | Not distributed in the films |
+| GSAP 3.15.0 | npm, animation library in the extended Reel's source | GSAP Standard License (free, including commercial use) | Keep the notice |
 | FFmpeg, Chromium, Python libraries | Production tools | Not distributed in the films | None |
 
 **Synthetic media.** The voices are AI-generated and the pictures are computer-generated. Meta and YouTube may ask you to declare this; do so where asked.

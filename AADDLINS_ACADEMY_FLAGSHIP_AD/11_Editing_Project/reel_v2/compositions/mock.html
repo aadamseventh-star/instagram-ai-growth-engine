@@ -1,0 +1,24 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden}
+.ti{z-index:3;position:absolute;left:60px;width:960px;text-align:center;font-family:Anek,Gab;font-weight:700;line-height:1.22;white-space:nowrap}.b{font-weight:800}.sub{display:var(--mlsub);font:600 40px/1.4 Fig,Anek;margin-top:14px;opacity:.86}.en{display:var(--en);font:600 44px/1.3 Fig;margin-top:14px}
+.bg{position:absolute;inset:0}.card{position:absolute;background:#fffefa;border-radius:34px;box-shadow:0 34px 80px rgba(18,52,48,.28),0 4px 12px rgba(18,52,48,.12);overflow:hidden}.card img,.im{display:block;width:100%}#mk-bg{background:radial-gradient(circle at 50% 40%,#fffefa,#d6ecea)}#mk-st{position:absolute;inset:0;perspective:1800px}#mk-card{left:80px;top:690px;width:920px;height:900px;border:2px solid #e9a98c}#mk-card img{position:absolute;inset:0;height:900px}
+#mk-rip,#mk-fill{position:absolute;left:198px;top:994px;width:0;height:0}#mk-rip i,#mk-fill i{position:absolute;border-radius:50%;left:-60px;top:-60px;width:120px;height:120px}#mk-rip i{border:8px solid #12876e}#mk-fill i{background:#16302c;left:-46px;top:-46px;width:92px;height:92px}
+#mk-fin{position:absolute;left:0;top:0;width:88px;height:88px;border-radius:50%;background:rgba(18,135,110,.35);border:5px solid rgba(12,107,86,.7)}
+</style>
+<div id="root" data-composition-id="mock" data-width="1080" data-height="1920">
+<div class="bg" id="mk-bg"></div><div id="mk-cam" class="bg"><div class="ti" style="top:290px;color:#234541"><div id="mk1" style="font-size:92px">സൗജന്യ</div><div id="mk2" class="b" style="font-size:100px">മോക്ക് ടെസ്റ്റുകൾ</div><div id="mk3" class="sub">Degree Level · Police Constable · LDC · LGS</div><div class="en">Free mock tests</div></div><div id="mk-st"><div class="card" id="mk-card"><img id="mk-a" src="assets/ui/q_a.png"><img id="mk-b" src="assets/ui/q_b.png"></div></div><div id="mk-rip"><i id="mk-r1"></i></div><div id="mk-fin"></div></div><div id="mk-fill" data-layout-ignore><i id="mk-f"></i></div>
+</div>
+<script>
+{const tl=gsap.timeline({paused:true}),S=28.5,A=t=>Math.max(0,+(t-S).toFixed(3));
+const ft=(q,a,{now=1,...b},at,d,ease='power3.out')=>tl.fromTo(q,a,{...b,duration:d,ease,immediateRender:!!now},A(at)); // now:0 = a later move on something already on screen
+ft("#mk1",{opacity:0,y:50},{opacity:1,y:0},28.95,.32);ft("#mk2",{opacity:0,y:70,scale:.9},{opacity:1,y:0,scale:1},29.45,.4,"back.out(1.5)");ft("#mk3",{opacity:0},{opacity:1},30.0,.3,"none");
+ft("#mk-bg",{opacity:0},{opacity:1},28.5,.14,"none");
+ft("#mk-card",{opacity:0,y:760,rotateX:38,scale:.86},{opacity:1,y:0,rotateX:0,scale:1},28.6,.75,"expo.out");
+ft("#mk-fin",{x:760,y:1560,opacity:0},{x:154,y:950,opacity:1},29.75,.55,"power3.inOut");ft("#mk-fin",{scale:1},{scale:.78,now:0},30.29,.08,"power2.in");ft("#mk-fin",{scale:.78,opacity:1},{scale:1.1,opacity:0,now:0},30.42,.25,"power2.out");
+ft("#mk-b",{opacity:0},{opacity:1},30.37,.05,"none");ft("#mk-r1",{scale:.4,opacity:0},{scale:.41,opacity:1},30.36,.01,"none");ft("#mk-r1",{scale:.41,opacity:1},{scale:3.2,opacity:0,now:0},30.38,.6,"power2.out");
+ft("#mk-cam",{scale:1,transformOrigin:"198px 994px"},{scale:1.07,now:0},30.37,1.7,"sine.inOut");
+ft("#mk-f",{scale:0},{scale:.98},32.06,.06,"none");ft("#mk-f",{scale:.98},{scale:44,now:0},32.12,.36,"power3.in");
+tl.set({},{},4.0);window.__timelines["mock"]=tl}
+</script>
+</template>
