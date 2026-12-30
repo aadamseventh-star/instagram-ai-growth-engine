@@ -5,6 +5,8 @@ Only numbers read from the platforms are entered here.
 | Checked (IST) | Video | Platform | Time since release | Views | Likes | Comments |
 |---|---|---|---|---|---|---|
 | 30 Dec 07:17 | Video 1 | YouTube | 17 min | 7 | 0 | 0 |
+| 30 Dec 13:35 | Video 1 | YouTube | 6 h | 176 | 2 | 1 |
+| 30 Dec 13:35 | Video 2 | YouTube | 1 h | 71 | 1 | 0 |
 
 Instagram numbers were not read at this check, to save free credits for the evening one.
 

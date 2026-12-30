@@ -1,6 +1,6 @@
 {
  "note": "Status as of updated_at. Scheduled is not published.",
- "updated_at": "2026-12-30 10:05 IST",
+ "updated_at": "2026-12-30 13:35 IST",
  "publications": [
   {
    "video": "video1-flip",
@@ -45,14 +45,15 @@
    "platform": "Instagram",
    "account": "@unsungresearcher",
    "scheduled_ist": "2026-12-30 11:00",
-   "actual_ist": null,
-   "status": "SCHEDULED AND VERIFIED",
+   "actual_ist": "2026-12-30 11:00",
+   "status": "PUBLISHED AND VERIFIED",
    "publication_id": "71ff306e-00c2-4efb-bb9e-7fe17a0b035f",
    "vidiq_post_id": "22e3bd49-0dfb-4331-92fb-c8b8acf173a3",
-   "url": null,
+   "url": "https://www.instagram.com/reel/Dhj56ktox0p/",
    "retry_count": 0,
    "error": null,
-   "verified_at": "2026-12-30 05:41 IST"
+   "verified_at": "2026-12-30 13:35 IST",
+   "platform_post_id": "18013963745786021"
   },
   {
    "video": "video2-queue",
@@ -62,14 +63,14 @@
    "platform": "YouTube",
    "account": "Aadam Seventh, UCThJbK3itKDF31XvyN6oaDw",
    "scheduled_ist": "2026-12-30 12:30",
-   "actual_ist": null,
-   "status": "SCHEDULED AND VERIFIED",
+   "actual_ist": "2026-12-30 12:30",
+   "status": "PUBLISHED AND VERIFIED",
    "publication_id": "SoXxu3EbXVw",
    "vidiq_post_id": null,
    "url": "https://youtube.com/shorts/SoXxu3EbXVw",
    "retry_count": 6,
    "error": null,
-   "verified_at": "2026-12-30 10:05 IST"
+   "verified_at": "2026-12-30 13:35 IST"
   },
   {
    "video": "video3-wheel",

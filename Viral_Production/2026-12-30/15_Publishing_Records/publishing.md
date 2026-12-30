@@ -1,13 +1,13 @@
 # Publishing record
 
-Updated 2026-12-30 10:05 IST. Instagram posts wait on vidIQ's server and YouTube holds its own release time, so neither needs this computer.
+Updated 2026-12-30 13:35 IST. Instagram posts wait on vidIQ's server and YouTube holds its own release time, so neither needs this computer.
 
 | Video | Platform | Planned (IST) | Actual (IST) | Status | ID | Link |
 |---|---|---|---|---|---|---|
 | video1-flip | Instagram | 2026-12-30 06:30 | 2026-12-30 06:37 | PUBLISHED AND VERIFIED | bbbc00ee-4c56-47ac-bfd0-c24f658332f4 | https://www.instagram.com/reel/DhjbslcFcrB/ |
 | video1-flip | YouTube | 2026-12-30 07:00 | 2026-12-30 07:00 | PUBLISHED AND VERIFIED | VKj9XCd3ED4 | https://youtube.com/shorts/VKj9XCd3ED4 |
-| video2-queue | Instagram | 2026-12-30 11:00 |  | SCHEDULED AND VERIFIED | 71ff306e-00c2-4efb-bb9e-7fe17a0b035f |  |
-| video2-queue | YouTube | 2026-12-30 12:30 |  | SCHEDULED AND VERIFIED | SoXxu3EbXVw | https://youtube.com/shorts/SoXxu3EbXVw |
+| video2-queue | Instagram | 2026-12-30 11:00 | 2026-12-30 11:00 | PUBLISHED AND VERIFIED | 71ff306e-00c2-4efb-bb9e-7fe17a0b035f | https://www.instagram.com/reel/Dhj56ktox0p/ |
+| video2-queue | YouTube | 2026-12-30 12:30 | 2026-12-30 12:30 | PUBLISHED AND VERIFIED | SoXxu3EbXVw | https://youtube.com/shorts/SoXxu3EbXVw |
 | video3-wheel | Instagram | 2026-12-30 15:00 |  | SCHEDULED AND VERIFIED | f4f70b44-19f5-4867-b07d-37eaf136125b |  |
 | video3-wheel | YouTube | 2026-12-30 16:00 |  | SCHEDULED AND VERIFIED | iLTM78aLq1I | https://youtube.com/shorts/iLTM78aLq1I |
 | video4-spotlight | Instagram | 2026-12-30 19:00 |  | SCHEDULED AND VERIFIED | 908596a1-4557-4e95-9db9-516a021ca601 |  |
