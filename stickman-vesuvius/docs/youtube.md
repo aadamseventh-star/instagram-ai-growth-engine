@@ -21,4 +21,4 @@ What would you have grabbed from the kitchen?
 
 **Suggested pinned comment:** He escaped with a kitchen knife. What are you grabbing? 🍳
 
-**Thumbnail:** assets/cover_youtube.jpg (not applied yet, see publishing.md)
+**Thumbnail:** assets/cover_youtube.jpg (applied)
