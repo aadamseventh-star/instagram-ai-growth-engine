@@ -1,0 +1,55 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+YCbCr Matrix: TV.709
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Montserrat Thin ExtraBold,118,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,-1,0,0,0,100,100,-1,0,1,8,3,5,60,60,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.16,0:00:00.56,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}You spilled
+Dialogue: 0,0:00:00.56,0:00:00.96,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\1c&H2BD0FF&}coffee{\1c&HFFFFFF&}
+Dialogue: 0,0:00:00.96,0:00:01.84,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}on your shirt
+Dialogue: 0,0:00:01.84,0:00:02.79,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}And now everyone
+Dialogue: 0,0:00:02.79,0:00:03.75,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}is {\1c&H2BD0FF&}staring{\1c&HFFFFFF&}
+Dialogue: 0,0:00:03.75,0:00:04.16,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}At least
+Dialogue: 0,0:00:04.16,0:00:04.55,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}that's how
+Dialogue: 0,0:00:04.55,0:00:05.36,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}it feels
+Dialogue: 0,0:00:05.36,0:00:06.32,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Psychologists
+Dialogue: 0,0:00:06.32,0:00:07.36,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\1c&H2BD0FF&}tested{\1c&HFFFFFF&} this
+Dialogue: 0,0:00:07.36,0:00:07.92,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}They sent
+Dialogue: 0,0:00:07.92,0:00:08.56,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}students into
+Dialogue: 0,0:00:08.56,0:00:09.19,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a room
+Dialogue: 0,0:00:09.19,0:00:09.67,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}wearing
+Dialogue: 0,0:00:09.67,0:00:10.48,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}an embarrassing
+Dialogue: 0,0:00:10.48,0:00:11.19,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\1c&H2BD0FF&}T-shirt{\1c&HFFFFFF&}
+Dialogue: 0,0:00:11.19,0:00:11.67,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}The students
+Dialogue: 0,0:00:11.67,0:00:12.56,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}guessed that {\1c&H2BD0FF&}half{\1c&HFFFFFF&}
+Dialogue: 0,0:00:12.56,0:00:12.88,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}the room
+Dialogue: 0,0:00:12.88,0:00:13.67,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}had noticed
+Dialogue: 0,0:00:13.67,0:00:14.80,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}The real number?
+Dialogue: 0,0:00:14.80,0:00:15.35,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}About one
+Dialogue: 0,0:00:15.35,0:00:16.07,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in {\1c&H2BD0FF&}four{\1c&HFFFFFF&}
+Dialogue: 0,0:00:16.07,0:00:16.71,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}So what was
+Dialogue: 0,0:00:16.71,0:00:17.60,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}everybody else
+Dialogue: 0,0:00:17.60,0:00:18.32,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}looking at?
+Dialogue: 0,0:00:18.32,0:00:18.96,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}He's worried
+Dialogue: 0,0:00:18.96,0:00:20.00,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}about his {\1c&H2BD0FF&}hair{\1c&HFFFFFF&}
+Dialogue: 0,0:00:20.00,0:00:21.03,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}She's replaying
+Dialogue: 0,0:00:21.03,0:00:21.51,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}something she
+Dialogue: 0,0:00:21.51,0:00:22.80,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}said on {\1c&H2BD0FF&}Tuesday{\1c&HFFFFFF&}
+Dialogue: 0,0:00:22.80,0:00:23.28,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}And he thinks
+Dialogue: 0,0:00:23.28,0:00:24.55,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}his shoes {\1c&H2BD0FF&}squeak{\1c&HFFFFFF&}
+Dialogue: 0,0:00:24.55,0:00:25.44,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Everyone is under
+Dialogue: 0,0:00:25.44,0:00:25.92,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}their own
+Dialogue: 0,0:00:25.92,0:00:26.80,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\1c&H2BD0FF&}spotlight{\1c&HFFFFFF&}
+Dialogue: 0,0:00:26.80,0:00:27.83,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}So {\1c&H2BD0FF&}relax{\1c&HFFFFFF&}
+Dialogue: 0,0:00:27.83,0:00:28.48,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\1c&H2BD0FF&}Nobody{\1c&HFFFFFF&} will
+Dialogue: 0,0:00:28.48,0:00:28.80,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}remember
+Dialogue: 0,0:00:28.80,0:00:29.67,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}your stain
+Dialogue: 0,0:00:29.67,0:00:30.16,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}By the way
+Dialogue: 0,0:00:30.16,0:00:30.80,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}somebody else
+Dialogue: 0,0:00:30.80,0:00:31.19,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}here had
+Dialogue: 0,0:00:31.19,0:00:32.07,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}one too
+Dialogue: 0,0:00:32.07,0:00:32.92,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Did you {\1c&H2BD0FF&}notice?{\1c&HFFFFFF&}

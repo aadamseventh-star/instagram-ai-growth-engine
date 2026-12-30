@@ -1,0 +1,63 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+YCbCr Matrix: TV.709
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Montserrat Thin ExtraBold,118,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,-1,0,0,0,100,100,-1,0,1,8,3,5,60,60,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.64,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}This side has
+Dialogue: 0,0:00:00.64,0:00:01.19,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a {\1c&H2BD0FF&}boat{\1c&HFFFFFF&}
+Dialogue: 0,0:00:01.19,0:00:01.84,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}This side has
+Dialogue: 0,0:00:01.84,0:00:02.56,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}only {\1c&H2BD0FF&}water{\1c&HFFFFFF&}
+Dialogue: 0,0:00:02.56,0:00:03.27,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}So which side
+Dialogue: 0,0:00:03.27,0:00:04.08,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}is {\1c&H2BD0FF&}heavier?{\1c&HFFFFFF&}
+Dialogue: 0,0:00:04.08,0:00:04.55,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\1c&H2BD0FF&}Neither{\1c&HFFFFFF&}
+Dialogue: 0,0:00:04.55,0:00:05.04,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}They weigh
+Dialogue: 0,0:00:05.04,0:00:06.08,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}exactly the {\1c&H2BD0FF&}same{\1c&HFFFFFF&}
+Dialogue: 0,0:00:06.08,0:00:06.87,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Watch the {\1c&H2BD0FF&}boat{\1c&HFFFFFF&}
+Dialogue: 0,0:00:06.87,0:00:07.44,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}come in
+Dialogue: 0,0:00:07.44,0:00:08.00,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}It pushes
+Dialogue: 0,0:00:08.00,0:00:08.88,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\1c&H2BD0FF&}water{\1c&HFFFFFF&} out
+Dialogue: 0,0:00:08.88,0:00:09.51,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}And that {\1c&H2BD0FF&}water{\1c&HFFFFFF&}
+Dialogue: 0,0:00:09.51,0:00:10.40,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}weighs exactly
+Dialogue: 0,0:00:10.40,0:00:10.80,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}as much
+Dialogue: 0,0:00:10.80,0:00:11.59,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}as the {\1c&H2BD0FF&}boat{\1c&HFFFFFF&}
+Dialogue: 0,0:00:11.59,0:00:12.16,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}So {\1c&H2BD0FF&}boat{\1c&HFFFFFF&}
+Dialogue: 0,0:00:12.16,0:00:13.03,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}or no {\1c&H2BD0FF&}boat{\1c&HFFFFFF&}
+Dialogue: 0,0:00:13.03,0:00:13.75,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}the tank {\1c&H2BD0FF&}never{\1c&HFFFFFF&}
+Dialogue: 0,0:00:13.75,0:00:14.64,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}gets {\1c&H2BD0FF&}heavier{\1c&HFFFFFF&}
+Dialogue: 0,0:00:14.64,0:00:15.51,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}In {\1c&H2BD0FF&}Scotland{\1c&HFFFFFF&}
+Dialogue: 0,0:00:15.51,0:00:15.92,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}they built
+Dialogue: 0,0:00:15.92,0:00:16.39,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a giant
+Dialogue: 0,0:00:16.39,0:00:16.87,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\1c&H2BD0FF&}wheel{\1c&HFFFFFF&} out
+Dialogue: 0,0:00:16.87,0:00:17.67,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}of that idea
+Dialogue: 0,0:00:17.67,0:00:18.16,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}It lifts
+Dialogue: 0,0:00:18.16,0:00:19.03,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}boats {\1c&H2BD0FF&}twenty{\1c&HFFFFFF&}
+Dialogue: 0,0:00:19.03,0:00:19.92,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}four metres
+Dialogue: 0,0:00:19.92,0:00:20.55,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}And because both
+Dialogue: 0,0:00:20.55,0:00:21.67,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}sides balance
+Dialogue: 0,0:00:21.67,0:00:22.48,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\1c&H2BD0FF&}half{\1c&HFFFFFF&} a turn
+Dialogue: 0,0:00:22.48,0:00:22.96,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}uses about
+Dialogue: 0,0:00:22.96,0:00:23.44,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}the energy
+Dialogue: 0,0:00:23.44,0:00:24.16,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}of boiling
+Dialogue: 0,0:00:24.16,0:00:25.03,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\1c&H2BD0FF&}eight{\1c&HFFFFFF&} {\1c&H2BD0FF&}kettles{\1c&HFFFFFF&}
+Dialogue: 0,0:00:25.03,0:00:25.60,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}But why don't
+Dialogue: 0,0:00:25.60,0:00:25.92,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}the boats
+Dialogue: 0,0:00:25.92,0:00:26.64,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\1c&H2BD0FF&}tip{\1c&HFFFFFF&} out?
+Dialogue: 0,0:00:26.64,0:00:27.35,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Hidden {\1c&H2BD0FF&}gears{\1c&HFFFFFF&}
+Dialogue: 0,0:00:27.35,0:00:27.83,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}turn each
+Dialogue: 0,0:00:27.83,0:00:28.96,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}tank {\1c&H2BD0FF&}backwards{\1c&HFFFFFF&}
+Dialogue: 0,0:00:28.96,0:00:29.92,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}exactly as fast
+Dialogue: 0,0:00:29.92,0:00:30.55,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}as the {\1c&H2BD0FF&}wheel{\1c&HFFFFFF&}
+Dialogue: 0,0:00:30.55,0:00:31.51,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}turns forwards
+Dialogue: 0,0:00:31.51,0:00:32.56,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}The gate opens
+Dialogue: 0,0:00:32.56,0:00:33.20,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}and you sail
+Dialogue: 0,0:00:33.20,0:00:33.60,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}off into
+Dialogue: 0,0:00:33.60,0:00:34.24,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}the {\1c&H2BD0FF&}sky{\1c&HFFFFFF&}
+Dialogue: 0,0:00:34.24,0:00:34.47,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Now
+Dialogue: 0,0:00:34.47,0:00:35.35,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a {\1c&H2BD0FF&}bigger{\1c&HFFFFFF&} {\1c&H2BD0FF&}boat{\1c&HFFFFFF&}
+Dialogue: 0,0:00:35.35,0:00:35.84,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Which side
+Dialogue: 0,0:00:35.84,0:00:36.96,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}is {\1c&H2BD0FF&}heavier?{\1c&HFFFFFF&}

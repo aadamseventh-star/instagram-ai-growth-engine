@@ -1,0 +1,44 @@
+// Shared helpers for this batch (materials, lathes, flows). Every film has its own scenes and props.
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { steelTextures, rng } from './textures.js';
+import { glowSprite } from './props.js';
+import { kf, lerp, smooth, easeOut, easeIn, easeInOut, range, clamp, V, cam, place, shake } from './anim.js';
+import { rbox } from './trainprops.js';
+import { spin } from './x.js';
+export { spin, THREE, rng, glowSprite, kf, lerp, smooth, easeOut, easeIn, easeInOut, range, clamp, V, cam, place, shake, rbox, mergeGeometries };
+// surface imperfections: smudges, fine scratches and dust, shared by every solid material
+const wearMap = (() => { const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'), r = rng(77); x.fillStyle = '#d2d2d2'; x.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 260; i++) { const a = r() * 1024, b = r() * 1024, q = 30 + r() * 120, g = x.createRadialGradient(a, b, 0, a, b, q), v = r() > 0.5 ? 255 : 130; g.addColorStop(0, `rgba(${v},${v},${v},${0.1 + r() * 0.2})`); g.addColorStop(1, `rgba(${v},${v},${v},0)`); x.fillStyle = g; x.fillRect(a - q, b - q, q * 2, q * 2); } for (let i = 0; i < 420; i++) { const a = r() * 1024, b = r() * 1024, t = r() * 6.28, l = 10 + r() * 90; x.strokeStyle = r() > 0.4 ? `rgba(255,255,255,${0.2 + r() * 0.5})` : `rgba(70,70,70,${0.2 + r() * 0.3})`; x.lineWidth = 0.6 + r(); x.beginPath(); x.moveTo(a, b); x.lineTo(a + Math.cos(t) * l, b + Math.sin(t) * l); x.stroke(); } for (let i = 0; i < 5000; i++) { x.fillStyle = `rgba(255,255,255,${r() * 0.35})`; x.fillRect(r() * 1024, r() * 1024, 1.5, 1.5); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; })();
+const WEAR = { roughnessMap: wearMap, bumpMap: wearMap, bumpScale: 0.35 };
+export const S = (color, roughness = 0.6, metalness = 0, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: Math.min(1, roughness * 1.2), metalness, ...WEAR, ...extra });
+export const P = (color, roughness = 0.4, metalness = 0, extra = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: Math.min(1, roughness * 1.2), metalness, clearcoat: 0.8, clearcoatRoughness: 0.22, clearcoatRoughnessMap: wearMap, ...WEAR, ...extra });
+export const B = (color, extra = {}) => new THREE.MeshBasicMaterial({ color, ...extra });
+let ST; const st = () => ST = ST || steelTextures(5);
+export const steel = (color = 0xc6ccd4, rough = 0.34, extra = {}) => new THREE.MeshStandardMaterial({ color, metalness: 1, roughness: rough, roughnessMap: st().rough, ...extra });
+export const chrome = (color = 0xe6ebf2, rough = 0.07, extra = {}) => new THREE.MeshStandardMaterial({ color, metalness: 1, roughness: rough * 1.3, roughnessMap: wearMap, ...extra });
+export const mesh = (g, m, p = [0, 0, 0], sh = true) => { const o = new THREE.Mesh(g, m); o.position.set(...p); o.castShadow = o.receiveShadow = sh; return o; };
+export const grp = (...o) => { const g = new THREE.Group(); if (o.length) g.add(...o); return g; };
+export const sph = (r, m, p, s = [1, 1, 1], n = 40) => { const o = mesh(new THREE.SphereGeometry(r, n, n * 0.7 | 0), m, p); o.scale.set(...s); return o; };
+export const cyl = (r, h, m, p, ax = 'y', n = 48, r2 = r) => { const o = mesh(new THREE.CylinderGeometry(r2, r, h, n), m, p); if (ax === 'x') o.rotation.z = -Math.PI / 2; if (ax === 'z') o.rotation.x = Math.PI / 2; return o; };
+// profile [[radius, height], ...] turned round the y axis
+export const lathe = (pts, m, seg = 96, a0 = 0, a1 = Math.PI * 2) => mesh(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), seg, a0, a1), m);
+export const tube = (pts, r, m, seg = 60, rs = 16, closed = false) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => p.isVector3 ? p : V(...p)), closed), seg, r, rs, closed), m);
+export const torus = (R, r, m, p = [0, 0, 0], n = 96) => mesh(new THREE.TorusGeometry(R, r, 18, n), m, p);
+export const extr = (pts, d, m, bevel = 0.02, holes = []) => { const s = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1]))); holes.forEach(h => { const q = new THREE.Path(); q.absarc(h[0], h[1], h[2], 0, Math.PI * 2, true); s.holes.push(q); }); const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 4, curveSegments: 40 }); g.translate(0, 0, -d / 2); return mesh(g, m); };
+export const poly = (n, r, a = 0) => Array.from({ length: n }, (_, i) => [Math.cos(a + i / n * 2 * Math.PI) * r, Math.sin(a + i / n * 2 * Math.PI) * r]);
+// n instances; f(i, t, o) fills the helper object o (position, scale, rotation); return false hides it
+export function inst(n, geo, mat, f, sh = true) { const m = new THREE.InstancedMesh(geo, mat, n), o = new THREE.Object3D(); m.castShadow = sh; m.receiveShadow = sh; m.frustumCulled = false; m.set = t => { for (let i = 0; i < n; i++) { o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.setScalar(1); if (f(i, t, o) === false) o.scale.setScalar(0); o.updateMatrix(); m.setMatrixAt(i, o.matrix); } m.instanceMatrix.needsUpdate = true; }; m.set(0); return m; }
+export function mood(scene, { top, mid, horizon, floor, key = 1, hemi = 1, env = 1, ground = true }) { const u = scene.userData.sky.material.uniforms; u.top.value.set(top); u.mid.value.set(mid); u.horizon.value.set(horizon); u.floorC.value.set(floor); scene.children.forEach(o => { if (o.isHemisphereLight) o.intensity *= hemi; if (o.isDirectionalLight) o.intensity *= key; if (!ground && o.material?.isShadowMaterial) o.visible = false; }); scene.environmentIntensity = env; }
+export const floor = (scene, mat, y = 0, w = 80) => { const f = mesh(new THREE.PlaneGeometry(w, w).rotateX(-Math.PI / 2), mat, [0, y, 0]); f.castShadow = false; scene.add(f); return f; };
+export const look = (c, p, l, roll = 0) => place(c, p, l, roll);
+export const tex = (w, h, draw, srgb = true) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+// soft noise texture for floors, sand, asphalt
+export const speckle = (a, b, n = 9000, s = 512, seed = 3, r0 = 0.6, r1 = 2.2) => tex(s, s, (x) => { const r = rng(seed); x.fillStyle = a; x.fillRect(0, 0, s, s); for (let i = 0; i < n; i++) { x.globalAlpha = 0.15 + r() * 0.5; x.fillStyle = b[r() * b.length | 0]; const q = r0 + r() * r1; x.beginPath(); x.arc(r() * s, r() * s, q, 0, 7); x.fill(); } });
+export const arrow = (color, len = 1, r = 0.05) => { const m = P(color, 0.35, 0, { emissive: color, emissiveIntensity: 0.35 }), g = grp(cyl(r, len - r * 4, m, [0, (len - r * 4) / 2, 0]), mesh(new THREE.ConeGeometry(r * 2.4, r * 4.4, 32), m, [0, len - r * 2, 0])); g.mat = m; return g; };
+export const glass = (color = 0xdff1ff, op = 0.22, extra = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.04, metalness: 0, transparent: true, opacity: op, clearcoat: 1, depthWrite: false, side: THREE.DoubleSide, ...extra });
+export const hide = (o, v) => { o.visible = v; };
+export const sharp = (focus, ap = 0.0012, max = 0.008) => ({ focus, aperture: ap, maxblur: max });
+
+// volumetric light: a soft shaft from a to b, plus drifting dust
+export function beam(a, b, r0, r1, color = 0xfff2d8, op = 0.35) { const A = V(...a), B2 = V(...b), L = A.distanceTo(B2), g = new THREE.CylinderGeometry(r0, r1, L, 48, 1, true), m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color(color) }, o: { value: op } }, vertexShader: 'varying vec3 n,v; varying float h; void main(){ h=uv.y; n=normalize(normalMatrix*normal); vec4 p=modelViewMatrix*vec4(position,1.); v=normalize(-p.xyz); gl_Position=projectionMatrix*p; }', fragmentShader: 'uniform vec3 c; uniform float o; varying vec3 n,v; varying float h; void main(){ float f=pow(abs(dot(n,v)),2.2)*pow(h,1.3)*o; gl_FragColor=vec4(c*f,f); }' }); const o = new THREE.Mesh(g, m); o.position.copy(A).add(B2).multiplyScalar(0.5); o.quaternion.setFromUnitVectors(V(0, 1, 0), A.clone().sub(B2).normalize()); o.renderOrder = 5; o.noAO = true; return o; }
+export function motes(n, box, size = 0.012, seed = 9) { const r = rng(seed), P0 = Array.from({ length: n }, () => [r(), r(), r(), r() * 6.28, 0.4 + r()]); const m = inst(n, new THREE.SphereGeometry(size, 6, 5), new THREE.MeshBasicMaterial({ color: 0xfff6e4, transparent: true, opacity: 0.55 }), (i, t, o) => { const p = P0[i]; o.position.set(...[0, 1, 2].map(k => box[k][0] + (box[k][1] - box[k][0]) * p[k] + Math.sin(t * 0.5 * p[4] + p[3] + k) * 0.12)); o.scale.setScalar(p[4]); }, false); m.noAO = true; return m; }

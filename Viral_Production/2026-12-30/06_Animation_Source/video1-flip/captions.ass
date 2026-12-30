@@ -1,0 +1,57 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+YCbCr Matrix: TV.709
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Montserrat Thin ExtraBold,118,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,-1,0,0,0,100,100,-1,0,1,8,3,5,60,60,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.64,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Flip your phone
+Dialogue: 0,0:00:00.64,0:00:00.96,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}like this
+Dialogue: 0,0:00:00.96,0:00:01.92,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}and it {\1c&H2BD0FF&}twists{\1c&HFFFFFF&}
+Dialogue: 0,0:00:01.92,0:00:02.79,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Every time
+Dialogue: 0,0:00:02.79,0:00:03.20,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}You didn't
+Dialogue: 0,0:00:03.20,0:00:03.68,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}do that
+Dialogue: 0,0:00:03.68,0:00:04.48,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}So what did?
+Dialogue: 0,0:00:04.48,0:00:06.00,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}In {\1c&H2BD0FF&}1985{\1c&HFFFFFF&}
+Dialogue: 0,0:00:06.00,0:00:07.20,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a cosmonaut spun
+Dialogue: 0,0:00:07.20,0:00:07.92,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a wing nut
+Dialogue: 0,0:00:07.92,0:00:08.64,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}off its bolt
+Dialogue: 0,0:00:08.64,0:00:09.35,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in {\1c&H2BD0FF&}space{\1c&HFFFFFF&}
+Dialogue: 0,0:00:09.35,0:00:09.92,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}It floated
+Dialogue: 0,0:00:09.92,0:00:10.48,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}straight
+Dialogue: 0,0:00:10.48,0:00:11.35,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Then it {\1c&H2BD0FF&}flipped{\1c&HFFFFFF&}
+Dialogue: 0,0:00:11.35,0:00:12.08,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Then it {\1c&H2BD0FF&}flipped{\1c&HFFFFFF&}
+Dialogue: 0,0:00:12.08,0:00:12.32,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}back
+Dialogue: 0,0:00:12.32,0:00:12.96,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}And {\1c&H2BD0FF&}nothing{\1c&HFFFFFF&} was
+Dialogue: 0,0:00:12.96,0:00:13.67,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}touching it
+Dialogue: 0,0:00:13.67,0:00:14.00,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Here's
+Dialogue: 0,0:00:14.00,0:00:14.80,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}the {\1c&H2BD0FF&}secret{\1c&HFFFFFF&}
+Dialogue: 0,0:00:14.80,0:00:15.35,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Everything has
+Dialogue: 0,0:00:15.35,0:00:15.83,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\1c&H2BD0FF&}three{\1c&HFFFFFF&} ways
+Dialogue: 0,0:00:15.83,0:00:16.48,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}to spin
+Dialogue: 0,0:00:16.48,0:00:17.28,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Like a {\1c&H2BD0FF&}drill?{\1c&HFFFFFF&}
+Dialogue: 0,0:00:17.28,0:00:17.67,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\1c&H2BD0FF&}Stable{\1c&HFFFFFF&}
+Dialogue: 0,0:00:17.67,0:00:18.64,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Like a {\1c&H2BD0FF&}frisbee?{\1c&HFFFFFF&}
+Dialogue: 0,0:00:18.64,0:00:19.19,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\1c&H2BD0FF&}Stable{\1c&HFFFFFF&}
+Dialogue: 0,0:00:19.19,0:00:19.67,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}But this one
+Dialogue: 0,0:00:19.67,0:00:20.55,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in the {\1c&H2BD0FF&}middle?{\1c&HFFFFFF&}
+Dialogue: 0,0:00:20.55,0:00:21.03,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A tiny
+Dialogue: 0,0:00:21.03,0:00:21.92,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\1c&H2BD0FF&}wobble{\1c&HFFFFFF&} grows
+Dialogue: 0,0:00:21.92,0:00:22.55,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}and grows
+Dialogue: 0,0:00:22.55,0:00:23.51,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}until it {\1c&H2BD0FF&}flips{\1c&HFFFFFF&}
+Dialogue: 0,0:00:23.51,0:00:23.83,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}So could
+Dialogue: 0,0:00:23.83,0:00:24.48,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}the whole {\1c&H2BD0FF&}Earth{\1c&HFFFFFF&}
+Dialogue: 0,0:00:24.48,0:00:25.44,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}flip like that?
+Dialogue: 0,0:00:25.44,0:00:25.92,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}No
+Dialogue: 0,0:00:25.92,0:00:26.71,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\1c&H2BD0FF&}Earth{\1c&HFFFFFF&} {\1c&H2BD0FF&}bulges{\1c&HFFFFFF&}
+Dialogue: 0,0:00:26.71,0:00:27.35,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}at the {\1c&H2BD0FF&}middle{\1c&HFFFFFF&}
+Dialogue: 0,0:00:27.35,0:00:27.67,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}so it's
+Dialogue: 0,0:00:27.67,0:00:28.23,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}already spinning
+Dialogue: 0,0:00:28.23,0:00:29.12,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}the {\1c&H2BD0FF&}stable{\1c&HFFFFFF&} way
+Dialogue: 0,0:00:29.12,0:00:29.76,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Your phone isn't
+Dialogue: 0,0:00:29.76,0:00:30.48,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}so lucky
+Dialogue: 0,0:00:30.48,0:00:31.03,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Try it
+Dialogue: 0,0:00:31.03,0:00:32.16,C,,0,0,0,,{\pos(500,1400)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Over a {\1c&H2BD0FF&}bed{\1c&HFFFFFF&}
