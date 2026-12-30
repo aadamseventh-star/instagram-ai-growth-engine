@@ -13,5 +13,6 @@ Run `tools/video-skills/install.sh`, then start a new Claude Code session. Versi
 | nexu-io/openmotion | Rebuilding a reference video with your brand | Apache 2.0 | Paid model keys for generated media; do not copy protected ads |
 | JuneYaooo/rea-video | Analysing how a video was made | Apache 2.0 | Analysis only |
 | kajisho5/ffmpeg-skill | Quick trims, resizing, captions | MIT | Downloads its program through npm on first use |
+| latent-spaces/brag | 15 to 25 second launch videos from a project's code | MIT | Uses HyperFrames, so the usage-data note above applies |
 
-`lucent-spaces/brag` from the original list does not exist under that name and is not included.
+The original list spelled the last one `lucent-spaces/brag`, which does not exist.

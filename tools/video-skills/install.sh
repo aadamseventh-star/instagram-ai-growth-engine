@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download nine video-editing repositories at reviewed versions and make their skills available to Claude Code.
+# Download ten video-editing repositories at reviewed versions and make their skills available to Claude Code.
 # Downloads files and creates links only. Runs no code from the repositories.
 # Usage: tools/video-skills/install.sh [download folder]   (default: folder above this project; about 2 GB)
 set -euo pipefail
@@ -28,6 +28,7 @@ get zhouxiaoka/autoclip f7636402b3c0b5a79124bf691e68aa34c9786ed7
 get nexu-io/openmotion 7390abc9237e80bf1846d5975f00a532c5c5466c
 get JuneYaooo/rea-video fc2879f92e7392311aa312bbba2fe5c1a7c30362
 get kajisho5/ffmpeg-skill 7e14f322ed0a9a42a2dbee53eb53cc3bd3cc025c
+get latent-spaces/brag 51a7c5adb8d8dbd766882b12aa35dd167dfa358f
 
 for s in hyperframes hyperframes-cli hyperframes-registry media-use slideshow style-sampling reverse-any-video; do link heygen-com/hyperframes/skills/$s; done
 link browser-use/video-use
@@ -37,5 +38,6 @@ link zhouxiaoka/autoclip/skills/autoclip
 for s in "$BASE"/nexu-io/openmotion/skills/openmotion*/; do link "nexu-io/openmotion/skills/$(basename "$s")"; done
 link juneyaooo/rea-video/skills/rea-video
 link kajisho5/ffmpeg-skill/skills/ffmpeg-skill
+for s in brag brag-slim; do link latent-spaces/brag/skills/$s; done
 # OpenMontage is a whole workspace, not a skill: open its folder and start from AGENT_GUIDE.md.
 echo "OpenMontage workspace: $BASE/openmontageinc/openmontage"
