@@ -1,19 +1,17 @@
 # Publishing policy
 
-**Now: draft mode.** Nothing is published until you approve that post. This continues until you give standing approval.
+**Now: standing approval, given on 31 December 2026.** Text posts marked "standard" go out at their set time. Posts marked "manual" wait for you. The switch on the desk decides, so check it there.
 
 ## How a post goes out
 
 1. The morning run writes a draft and puts it on your desk.
-2. You press Approve, change the text, or hold it.
+2. Standard text posts need nothing from you. You can still change or hold them. Manual posts need your Approve.
 3. On the day, the run checks the figures and links again, then posts it through LinkedIn's official connection at the set time.
 4. The published address is saved with the post.
 
 If LinkedIn is not connected, the post stays on your desk with a Copy button.
 
-## If you give standing approval
-
-Eligible posts would then go out without asking you each day:
+## What standing approval covers
 
 | Goes out automatically | Always waits for you |
 |---|---|

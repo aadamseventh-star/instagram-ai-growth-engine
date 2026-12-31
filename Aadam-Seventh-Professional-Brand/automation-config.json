@@ -2,8 +2,8 @@
   "timezone": "Asia/Kolkata",
   "starts": "2027-01-01",
   "ends": "2027-06-30",
-  "mode": "draft",
-  "standing_approval": false,
+  "mode": "standing approval for standard text posts",
+  "standing_approval": true,
   "scheduled_tasks": [
     {
       "name": "LinkedIn morning desk",
