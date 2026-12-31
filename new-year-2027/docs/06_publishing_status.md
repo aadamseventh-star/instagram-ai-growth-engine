@@ -1,13 +1,13 @@
 # Publishing status
 
-Checked 31 Dec 2026, about 19:00 IST.
+Confirmed live on both platforms, 31 Dec 2026, 8:08 PM IST.
 
 | | Instagram | YouTube |
 |---|---|---|
 | Account | @unsungresearcher | @aadamseventh |
-| Status | Scheduled in vidIQ, not on Instagram yet | Uploaded, private until its scheduled time |
-| Time | 31 Dec 2026, 8:00 PM IST | 31 Dec 2026, 8:00 PM IST |
-| Link | Created when it posts | https://www.youtube.com/watch?v=cOmCnsqTpT8 |
+| Status | **Live** | **Live, public** |
+| Posted | 31 Dec 2026, 8:02 PM IST | 31 Dec 2026, 8:00 PM IST |
+| Link | https://www.instagram.com/reel/DhncqHsSQlb/ | https://www.youtube.com/watch?v=cOmCnsqTpT8 |
 
 vidIQ post ID: `aa44246c-037b-469c-a71f-f1fc41bda405`
 
