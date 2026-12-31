@@ -1,14 +1,18 @@
 # Captions and metadata
 
-## Instagram: five options
+## Instagram
 
-1. **(used)** You kept me dry while you got soaked. ☔ / There's one person you don't want to walk into 2027 without. Send this to them before midnight. ❤️ / (Watch who's holding the umbrella at the end.)
+**Final caption:** a New Year wish version, requested later. See `06_publishing_status.md`.
+
+Five earlier options:
+
+1. You kept me dry while you got soaked. ☔ / There's one person you don't want to walk into 2027 without. Send this to them before midnight. ❤️ / (Watch who's holding the umbrella at the end.)
 2. 2026 took a lot. It didn't take you. Happy New Year to the one who stayed.
 3. They didn't fix my year. They just sat in the rain with me. Tag nobody, just send it.
 4. Ten seconds to 2027, and he turned around. Who would you go back for?
 5. Some people don't bring sunshine. They bring an umbrella. Thank you for staying.
 
-**Why option 1:** it opens with the film's strongest line, gives one clear reason to send, and rewards a rewatch.
+**Best of these, option 1:** it opens with the film's strongest line, gives one clear reason to send, and rewards a rewatch.
 
 **Hashtags:** #happynewyear2027 #newyear2027 #goodbye2026 #stickman #friendship
 

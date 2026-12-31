@@ -17,11 +17,15 @@ vidIQ post ID: `aa44246c-037b-469c-a71f-f1fc41bda405`
 
 ## Published text
 
+Updated about 19:05 IST to open with a New Year wish.
+
 **Instagram**
 
-> You kept me dry while you got soaked. ☔
+> Happy New Year 2027 to the one who stayed. ❤️☔
 >
-> There's one person you don't want to walk into 2027 without. Send this to them before midnight. ❤️
+> 2026 brought the rain. You brought the umbrella.
+>
+> May your 2027 be full of people who stay. Send this to yours before midnight. 🎆
 >
 > (Watch who's holding the umbrella at the end.)
 >
@@ -29,12 +33,4 @@ vidIQ post ID: `aa44246c-037b-469c-a71f-f1fc41bda405`
 
 **YouTube title:** He Had 10 Seconds to Reach 2027. He Turned Back. #shorts
 
-> 2026 took a lot. People left. Dreams did too. And then one person sat down in the rain and stayed.
->
-> Happy New Year 2027 to the one who kept you dry while they got soaked. Send this to yours before midnight.
->
-> Watch it twice: who's holding the umbrella at the end?
->
-> An original hand-drawn style stickman animation with original music.
->
-> #happynewyear2027 #newyear2027 #stickman
+The YouTube description uses the same wish, with "Watch it twice: who's holding the umbrella at the end?", "An original stickman animation with original music." and #happynewyear2027 #newyear2027 #stickman.
