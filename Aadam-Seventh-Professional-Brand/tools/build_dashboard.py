@@ -16,10 +16,15 @@ def profile():
         for i, chunk in enumerate(re.split(r"```text\n(.*?)\n```", rest, flags=re.S)):
             if i % 2:
                 parts.append({"code": chunk}); continue
-            items = [clean(l[2:]) for l in chunk.splitlines() if l.startswith("- ")]
-            text = clean(" ".join(l for l in chunk.splitlines() if not l.startswith("- ")))
-            if text: parts.append({"text": text})
-            if items: parts.append({"li": items})
+            for para in re.split(r"\n(?=- )|(?<=\n)\n", "\n" + chunk):
+                lines = para.strip().splitlines()
+                if not lines: continue
+                if all(l.startswith("- ") for l in lines):
+                    items = [clean(l[2:]) for l in lines]
+                    if parts and "li" in parts[-1]: parts[-1]["li"] += items
+                    else: parts.append({"li": items})
+                else:
+                    parts.append({"text": clean(" ".join(lines))})
         out.append({"title": clean(title), "parts": parts})
     return out
 
