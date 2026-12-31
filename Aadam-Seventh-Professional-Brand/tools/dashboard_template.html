@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aadam Seventh brand desk</title>
+<meta name="claude:search" content="Private desk for approving LinkedIn posts, copying profile sections, logging results and controlling the publishing automation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:SourceSerif;src:url(data:font/woff2;base64,@@SERIF@@) format("woff2");font-weight:200 900}
+@font-face{font-family:Inter;src:url(data:font/woff2;base64,@@INTER@@) format("woff2");font-weight:100 900}
+:root{--bg:#fff;--card:#fff;--ink:#0d1f3c;--soft:#4a5568;--line:#d8dde6;--navy:#0d1f3c;--on:#fff;--gold:#c69b3a;--goldink:#7d5b10;--tint:#e9edf4;--bad:#a32a2a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10151e;--card:#1a212d;--ink:#eef1f6;--soft:#aeb7c6;--line:#323c4d;--navy:#dfe6f2;--on:#0d1f3c;--gold:#d3ab50;--goldink:#e0bd6c;--tint:#263043;--bad:#f09a9a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10151e;--card:#1a212d;--ink:#eef1f6;--soft:#aeb7c6;--line:#323c4d;--navy:#dfe6f2;--on:#0d1f3c;--gold:#d3ab50;--goldink:#e0bd6c;--tint:#263043;--bad:#f09a9a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:34px 0 26px;background:#0d1f3c;color:#fff;border-bottom:4px solid #c69b3a}
+h1{font:600 34px/1.15 SourceSerif,Georgia,serif;margin:0}
+h2{font:600 25px/1.25 SourceSerif,Georgia,serif;margin:0 0 6px}
+h3{font:600 17px/1.35 Inter,sans-serif;margin:0}
+p{margin:0 0 12px;max-width:68ch}
+.soft{color:var(--soft)}.small{font-size:14px}
+#state{margin:8px 0 0;color:#cfd8e8}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{border:0;background:none;color:var(--soft);font:500 15px Inter,sans-serif;padding:14px 12px;white-space:nowrap;border-bottom:3px solid transparent;border-radius:0;min-height:48px}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+section{padding:28px 0 60px}section[hidden]{display:none}
+button,.btn{font:500 15px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 15px;border-radius:6px;cursor:pointer;min-height:42px}
+button.main{background:var(--navy);color:var(--on);border-color:var(--navy)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.list{border-top:1px solid var(--line);margin-top:18px}
+.item{border-bottom:1px solid var(--line);padding:16px 0}
+.todo{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.todo input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--gold)}
+.done label{color:var(--soft);text-decoration:line-through}
+.post{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:0 0 12px;padding:16px 18px}
+.post summary{cursor:pointer;display:grid;grid-template-columns:104px 1fr auto;gap:14px;align-items:baseline;list-style:none}
+.post summary::-webkit-details-marker{display:none}
+.when{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.tag{font-size:13px;font-weight:600;padding:2px 9px;border-radius:4px;background:var(--tint);white-space:nowrap}
+.tag.approved,.tag.posted{background:var(--navy);color:var(--on)}.tag.hold{background:none;border:1px solid var(--line);color:var(--soft)}
+textarea,input[type=text],input[type=number],input[type=date],select{width:100%;font:400 16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:340px;resize:vertical;margin:14px 0 8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 15px/1.55 Inter,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:8px 0 10px}
+.sec{padding:20px 0;border-bottom:1px solid var(--line)}
+.sec ul{margin:8px 0;padding-left:20px}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;margin-top:18px}
+.files img{width:100%;height:210px;object-fit:contain;background:var(--tint);border-radius:6px;display:block;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.na{color:var(--soft)}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin:16px 0}.form label{font-size:14px;color:var(--soft)}
+a{color:var(--ink);text-underline-offset:3px;overflow-wrap:anywhere}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:var(--on);padding:10px 18px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}#msg.on{opacity:1}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:460px;padding:24px}dialog::backdrop{background:#0008}
+@media(max-width:600px){.post summary{grid-template-columns:1fr auto}.post summary h3{grid-column:1/-1;grid-row:2}h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Aadam Seventh brand desk</h1><p id="state">Loading your desk…</p></div></header>
+<nav><div class="wrap" role="tablist" id="tabs"></div></nav>
+<main class="wrap">
+<section id="today" role="tabpanel"><h2>Your next steps</h2><p class="soft">Tick these off as you go. The first four unlock everything else.</p><div class="list" id="todo"></div>
+<h2 style="margin-top:36px">Next post</h2><div id="next"></div>
+<h2 style="margin-top:36px">Ten minutes of networking</h2><div id="net"></div></section>
+<section id="posts" role="tabpanel" hidden><h2>Posts</h2><p class="soft">Open a post to read or change it. Only approved posts can go out. Planned titles get their text a few days ahead.</p>
+<div class="row" style="margin:14px 0"><select id="filter" aria-label="Show posts" style="width:auto"><option value="">All posts</option><option value="draft">Waiting for you</option><option value="approved">Approved</option><option value="hold">On hold</option><option value="posted">Posted</option><option value="planned">Planned</option></select><button id="csvPosts">Download calendar (CSV)</button></div><div id="plist"></div></section>
+<section id="profile" role="tabpanel" hidden><h2>Profile paste pack</h2><p class="soft">LinkedIn does not allow outside tools to edit a profile, so copy each part and paste it in. About 25 minutes.</p><div id="prof"></div></section>
+<section id="files" role="tabpanel" hidden><h2>Banners, carousels and infographics</h2><p class="soft">Upload these to LinkedIn by hand. Post a carousel as a document.</p><div class="files" id="flist"></div></section>
+<section id="results" role="tabpanel" hidden><h2>Results</h2><p class="soft">LinkedIn does not give this connection your profile analytics. Type the numbers in once a week from your LinkedIn analytics page. Anything not entered shows as unavailable.</p>
+<div class="row"><select id="metric" aria-label="Measure" style="width:auto"></select><button id="csvM">Download results (CSV)</button><button id="pdf">Download report (PDF)</button></div><div id="chart" style="margin:18px 0"></div><div class="scroll"><table id="cmp"></table></div>
+<h2 style="margin-top:36px">Best so far</h2><div id="best"></div>
+<h2 style="margin-top:36px">Add this week's numbers</h2><form id="mform"><div class="form" id="mfields"></div><button class="main" type="submit">Save numbers</button></form></section>
+<section id="research" role="tabpanel" hidden><h2>Research ideas</h2><p class="soft">Scored out of 100 on your seven measures. Each came from a search, so the primary source is read before a draft is written.</p><div id="rlist"></div></section>
+<section id="auto" role="tabpanel" hidden><h2>Automation</h2><div id="ctl"></div><h2 style="margin-top:36px">Connections</h2><div class="scroll"><table id="conn"></table></div><h2 style="margin-top:36px">Run log</h2><div id="log"></div></section>
+</main>
+<div id="msg" role="status"></div>
+<dialog id="dlg"><h2>Give standing approval?</h2><p>Posts marked “standard” will then go out at their set time without asking you. Posts marked “manual” will still wait for you.</p><div class="row"><button class="main" id="dyes">Give standing approval</button><button id="dno">Keep approving each post</button></div></dialog>
+<script id="static" type="application/json">@@STATIC@@</script>
+<script>
+const S=JSON.parse(document.getElementById('static').textContent),$=id=>document.getElementById(id);
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p){if(a==='class')e.className=p[a];else if(a.startsWith('on'))e[a]=p[a];else if(a in e&&a!=='list')e[a]=p[a];else e.setAttribute(a,p[a])}e.append(...k.filter(x=>x!=null));return e};
+const TABS=[['today','Today'],['posts','Posts'],['profile','Profile'],['files','Files'],['results','Results'],['research','Research'],['auto','Automation']];
+const M=[['followers','Followers'],['connections','Connections'],['impressions','Post impressions'],['reactions','Reactions'],['comments','Comments'],['reposts','Reposts'],['profileViews','Profile views'],['searchAppearances','Search appearances'],['blogViews','Blog views, last 30 days'],['blogFromLinkedIn','Blog visits from LinkedIn'],['academyFromLinkedIn','Academy visits from LinkedIn'],['enquiries','Professional enquiries'],['collaborations','Collaboration offers']];
+const RANGE=[[7,'7 days'],[30,'30 days'],[90,'90 days'],[180,'6 months']];
+let db=null,dl=null,posts={},metrics=[],settings=null,todos=[],research=[],days=[],cards={};
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date());
+const fmt=d=>{const x=new Date(d+'T00:00:00Z');return isNaN(x)?String(d||''):x.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})};
+const say=t=>{$('msg').textContent=t;$('msg').classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>$('msg').classList.remove('on'),2600)};
+const safe=u=>typeof u==='string'&&u.startsWith('https://');
+const link=u=>safe(u)?el('a',{href:u,target:'_blank',rel:'noopener'},u.replace('https://','').slice(0,70)):null;
+async function copy(t){try{await navigator.clipboard.writeText(t);say('Copied')}catch(e){const a=el('textarea',{value:t});a.style.position='fixed';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();say(ok?'Copied':'Copy failed. Select the text and copy it.')}}
+async function save(path,data,btn,ok){if(!db){say('Not saved. Open this page signed in to Claude.');return false}if(btn)btn.disabled=true;try{const r=db.doc(path),s=await r.get();s.exists?await r.update(data):await r.set(data);say(ok||'Saved');return true}catch(e){say('Not saved. Try again in a moment.');return false}finally{if(btn)btn.disabled=false}}
+async function file(name,data){if(!dl){say('Downloads are not available in this view.');return}try{await dl.save({filename:name,data});say('Saved '+name)}catch(e){say('Download cancelled')}}
+const csv=r=>new Blob(['\ufeff'+r.map(x=>x.map(v=>{v=v==null?'':String(v);if(typeof v==='string'&&/^[=+@-]/.test(v)&&isNaN(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')).join('\r\n')],{type:'text/csv'});
+function show(id){TABS.forEach(([t])=>{$(t).hidden=t!==id});[...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));try{history.replaceState(null,'','#'+id)}catch(e){}}
+TABS.forEach(([t,n])=>$('tabs').append(el('button',{role:'tab','data-t':t,'aria-controls':t,onclick:()=>{show(t);scrollTo(0,0)}},n)));
+[...$('tabs').children].forEach((b,i)=>b.dataset.t=TABS[i][0]);
+show(TABS.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):'today');
+S.profile.forEach(s=>{const d=el('div',{class:'sec'},el('h3',{},s.title));s.parts.forEach(p=>{if(p.code)d.append(el('pre',{},p.code),el('button',{onclick:()=>copy(p.code)},'Copy'));else if(p.li)d.append(el('ul',{},...p.li.map(x=>el('li',{},x))));else d.append(el('p',{class:'soft',style:'margin-top:8px'},p.text))});$('prof').append(d)});
+S.files.forEach(f=>$('flist').append(el('div',{},el('img',{src:f.thumb,alt:f.alt}),el('h3',{},f.title),el('p',{class:'soft small'},f.note),el('button',{onclick:async e=>{const b=e.target;b.disabled=true;try{const q=await fetch('files/'+f.name);if(!q.ok)throw 0;await file(f.name,await q.blob())}catch(x){say('The file did not load. Try again.')}b.disabled=false}},'Download '+f.name.split('.').pop().toUpperCase()))));
+const WORD={draft:'Waiting for you',approved:'Approved',hold:'On hold',posted:'Posted',planned:'Planned'};
+function card(id){const w=el('span',{class:'when'}),t=el('h3'),g=el('span'),info=el('p',{class:'soft small',style:'margin-top:12px'}),a=el('textarea',{'aria-label':'Post text'}),n=el('p',{class:'soft small'}),r=el('div',{class:'row'});
+ const d=el('details',{class:'post'},el('summary',{},w,t,g),info,a,n,r);let dirty=false,cur={};
+ const count=()=>n.textContent=a.value.length+' characters'+(/article/i.test(cur.kind||'')&&!/adaptation/i.test(cur.kind||'')?'':' of 3,000');
+ const bs=el('button',{onclick:async()=>{if(await save('posts/'+id,{body:a.value},bs,'Text saved')){dirty=false;upd(cur)}}},'Save text');
+ const ba=el('button',{class:'main',onclick:async()=>{const x={status:'approved',approvedAt:new Date().toISOString()};if(dirty)x.body=a.value;if(await save('posts/'+id,x,ba,'Approved'))dirty=false}},'Approve');
+ const bh=el('button',{onclick:()=>save('posts/'+id,{status:cur.status==='draft'?'hold':'draft'},bh)},'Hold');
+ const bc=el('button',{onclick:()=>copy(a.value)},'Copy text');
+ const bp=el('button',{onclick:()=>save('posts/'+id,{status:'posted',postedAt:new Date().toISOString()},bp,'Marked as posted')},'I posted it');
+ a.oninput=()=>{dirty=true;count();bs.hidden=false};
+ function upd(p){cur=p;w.textContent=fmt(p.date)+', '+(p.time||'');t.textContent=p.title||'';g.textContent=WORD[p.status]||p.status||'';g.className='tag '+(WORD[p.status]?p.status:'');
+  info.replaceChildren([p.kind,p.pillar,'Review: '+(p.review||'manual')].filter(Boolean).join('. ')+'. ');const l=link(p.postedUrl||p.link);if(l)info.append(l);
+  const has=!!p.body;a.hidden=n.hidden=!has;if(!dirty&&a.value!==(p.body||''))a.value=p.body||'';count();
+  const live=has&&p.status!=='posted';ba.hidden=!live||p.status==='approved';bh.hidden=!live;bh.textContent=p.status==='draft'?'Hold':'Move back to waiting';bc.hidden=!has;bp.hidden=!live;bs.hidden=!dirty;a.readOnly=p.status==='posted'}
+ r.append(ba,bh,bs,bc,bp);return{d,upd}}
+function drawPosts(){const f=$('filter').value,ids=Object.keys(posts).sort((a,b)=>((posts[a].date||'')+(posts[a].time||'')).localeCompare((posts[b].date||'')+(posts[b].time||'')));
+ const old=[...$('plist').children];ids.forEach((id,i)=>{if(!cards[id])cards[id]=card(id);cards[id].upd(posts[id]);cards[id].d.hidden=!!f&&posts[id].status!==f;if($('plist').children[i]!==cards[id].d)$('plist').insertBefore(cards[id].d,$('plist').children[i]||null)});
+ for(const id in cards)if(!posts[id]){cards[id].d.remove();delete cards[id]}
+ const nx=ids.map(i=>({id:i,...posts[i]})).find(p=>p.date>=today()&&!['posted','hold'].includes(p.status));$('next').replaceChildren();
+ if(nx)$('next').append(el('p',{},el('b',{},nx.title),el('br'),el('span',{class:'soft'},fmt(nx.date)+', '+nx.time+'. '+(WORD[nx.status]||''))),el('button',{class:nx.status==='draft'?'main':'',onclick:()=>{show('posts');$('filter').value='';drawPosts();cards[nx.id].d.open=true;cards[nx.id].d.scrollIntoView()}},nx.status==='draft'?'Read and approve':'Open'));else $('next').append(el('p',{class:'soft'},'Nothing is lined up yet.'));best()}
+$('filter').onchange=drawPosts;
+function drawTodo(){$('todo').replaceChildren(...todos.map(t=>{const i=el('input',{type:'checkbox',id:'t-'+t.id,checked:!!t.done});i.onchange=()=>save('todo/'+t.id,{done:i.checked},i,i.checked?'Done':'Reopened');const l=link(t.link);return el('div',{class:'item todo'+(t.done?' done':'')},i,el('div',{},el('label',{htmlFor:'t-'+t.id},t.text||''),l?el('div',{class:'small'},l):null))}));if(!todos.length)$('todo').append(el('p',{class:'soft item'},'Nothing to do.'))}
+function drawDays(){const d=days[0],n=$('net');n.replaceChildren();if(d&&(d.networking||[]).length)n.append(el('p',{class:'soft small'},'For '+fmt(d.id)),el('ul',{},...d.networking.map(x=>el('li',{},String(x)))));else n.append(el('p',{class:'soft'},'The first list arrives with the next morning run.'));
+ $('log').replaceChildren(...days.slice(0,30).map(x=>el('div',{class:'item'},el('h3',{},fmt(x.id)),el('p',{class:'soft',style:'white-space:pre-wrap'},x.log||'')) ));if(!days.length)$('log').append(el('p',{class:'soft'},'No runs yet.'))}
+function drawResearch(){$('rlist').replaceChildren(...research.map(r=>el('div',{class:'item'},el('div',{class:'row',style:'justify-content:space-between'},el('h3',{},r.title||''),el('span',{class:'tag'},String(r.total??'')+' / 100')),el('p',{style:'margin:6px 0'},r.angle||''),el('p',{class:'soft small'},'Found '+fmt(r.date)+'. ',link(r.source)))));if(!research.length)$('rlist').append(el('p',{class:'soft'},'No ideas yet.'))}
+const val=(m,k)=>m&&typeof m[k]==='number'&&isFinite(m[k])?m[k]:null;
+function past(k,n){const L=metrics.filter(m=>val(m,k)!=null);if(!L.length)return null;const last=L[L.length-1],c=new Date(last.id+'T00:00:00Z');c.setUTCDate(c.getUTCDate()-n);const lim=c.toISOString().slice(0,10),p=L.filter(m=>m.id<=lim).pop();return{last,ch:p?val(last,k)-val(p,k):null}}
+function drawMetrics(){const k=$('metric').value||'followers';
+ const head=el('tr',{},el('th',{},'Measure'),el('th',{class:'n'},'Latest'),...RANGE.map(r=>el('th',{class:'n'},'vs '+r[1]+' ago')));
+ const cell=v=>el('td',{class:'n'+(v==null?' na':'')},v==null?'Unavailable':v);
+ $('cmp').replaceChildren(head,...M.map(([q,n])=>{const p=past(q,7);return el('tr',{},el('td',{},n),cell(p?val(p.last,q).toLocaleString('en-IN'):null),...RANGE.map(([d])=>{const c=past(q,d);return cell(c&&c.ch!=null?(c.ch>0?'+':'')+c.ch.toLocaleString('en-IN'):null)}))}),(()=>{const l=metrics.filter(m=>val(m,'impressions')>0&&['reactions','comments','reposts'].every(q=>val(m,q)!=null)).pop();return el('tr',{},el('td',{},'Engagement rate'),cell(l?((l.reactions+l.comments+l.reposts)/l.impressions*100).toFixed(1)+'%':null),...RANGE.map(()=>cell(null)))})());
+ const L=metrics.filter(m=>val(m,k)!=null),name=M.find(m=>m[0]===k)[1],c=$('chart');c.replaceChildren();
+ if(L.length<2){c.append(el('p',{class:'soft'},L.length?name+': one reading so far, '+val(L[0],k)+' on '+fmt(L[0].id)+'. The chart starts with the second.':name+': unavailable. No reading entered yet.'));return}
+ const W=960,H=260,mx=Math.max(...L.map(m=>val(m,k)),1),t0=Date.parse(L[0].id),t1=Date.parse(L[L.length-1].id)||t0+1,x=m=>50+(Date.parse(m.id)-t0)/((t1-t0)||1)*(W-120),y=v=>H-30-v/mx*(H-60),NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('width','100%');s.setAttribute('role','img');s.setAttribute('aria-label',name+' over time');
+ const add=(t,a,tx)=>{const e=document.createElementNS(NS,t);for(const q in a)e.setAttribute(q,a[q]);if(tx!=null)e.textContent=tx;s.append(e);return e};
+ [0,mx].forEach(v=>{add('line',{x1:50,x2:W-70,y1:y(v),y2:y(v),stroke:'var(--line)'});add('text',{x:42,y:y(v)+5,'text-anchor':'end','font-size':15,fill:'var(--soft)'},Math.round(v).toLocaleString('en-IN'))});
+ add('polyline',{points:L.map(m=>x(m)+','+y(val(m,k))).join(' '),fill:'none',stroke:'var(--gold)','stroke-width':3});L.forEach(m=>{const d=add('circle',{cx:x(m),cy:y(val(m,k)),r:5,fill:'var(--gold)'}),q=document.createElementNS(NS,'title');q.textContent=fmt(m.id)+': '+val(m,k);d.append(q)});
+ const z=L[L.length-1];add('text',{x:x(z)+10,y:y(val(z,k))+5,'font-size':17,'font-weight':600,fill:'var(--ink)'},val(z,k).toLocaleString('en-IN'));add('text',{x:50,y:H-6,'font-size':15,fill:'var(--soft)'},fmt(L[0].id));add('text',{x:W-70,y:H-6,'text-anchor':'end','font-size':15,fill:'var(--soft)'},fmt(z.id));c.append(el('p',{class:'small soft',style:'margin:0'},name),s)}
+function best(){const P=Object.values(posts).filter(p=>p.status==='posted'&&typeof p.impressions==='number'),g=k=>{const o={};P.forEach(p=>{(o[p[k]]=o[p[k]]||[]).push(p.impressions)});return Object.entries(o).map(([n,v])=>[n,v.reduce((a,b)=>a+b,0)/v.length,v.length]).sort((a,b)=>b[1]-a[1])[0]};$('best').replaceChildren(P.length<4?el('p',{class:'soft'},'Best topics and formats: unavailable. This needs at least four published posts with impressions.'):el('p',{},'Topic: '+g('pillar')[0]+'. Format: '+g('kind')[0]+'. By average impressions.'))}
+M.forEach(([k,n])=>{$('metric').append(el('option',{value:k},n));$('mfields').append(el('label',{},n,el('input',{type:'number',min:0,name:k,inputMode:'numeric'})))});
+$('mfields').prepend(el('label',{},'Date',el('input',{type:'date',name:'date',value:today(),required:true})));
+$('metric').onchange=drawMetrics;
+$('mform').onsubmit=async e=>{e.preventDefault();const f=e.target,o={};M.forEach(([k])=>{if(f[k].value!=='')o[k]=Number(f[k].value)});if(!Object.keys(o).length){say('Enter at least one number');return}if(await save('metrics/'+f.date.value,o,e.submitter,'Numbers saved'))M.forEach(([k])=>f[k].value='')};
+$('csvPosts').onclick=()=>file('content-calendar.csv',csv([['date','time_ist','title','format','pillar','review','status','source','published_url'],...Object.values(posts).sort((a,b)=>a.date.localeCompare(b.date)).map(p=>[p.date,p.time,p.title,p.kind,p.pillar,p.review,p.status,p.link,p.postedUrl])]));
+$('csvM').onclick=()=>file('results.csv',csv([['date',...M.map(m=>m[1])],...metrics.map(m=>[m.id,...M.map(q=>val(m,q[0])??'unavailable')])]));
+function pdfDoc(lines){const esc=s=>s.replace(/₹/g,'Rs ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\x20-\x7e]/g,'?').replace(/[\\()]/g,'\\$&'),pg=[];for(let i=0;i<lines.length;i+=44)pg.push(lines.slice(i,i+44));const o=['<</Type/Catalog/Pages 2 0 R>>',null,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold>>'],kids=[];
+ pg.forEach(p=>{const s='BT 50 790 Td 17 TL '+p.map(l=>(l[0]?'/F2 '+l[0]:'/F1 10.5')+' Tf ('+esc(l[1])+") Tj T*").join(' ')+' ET';o.push('<</Length '+s.length+'>>\nstream\n'+s+'\nendstream');o.push('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents '+o.length+' 0 R>>');kids.push(o.length+' 0 R')});
+ o[1]='<</Type/Pages/Count '+kids.length+'/Kids['+kids.join(' ')+']>>';let d='%PDF-1.4\n',x=[];o.forEach((b,i)=>{x.push(d.length);d+=(i+1)+' 0 obj\n'+b+'\nendobj\n'});const q=d.length;d+='xref\n0 '+(o.length+1)+'\n0000000000 65535 f \n'+x.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer<</Size '+(o.length+1)+'/Root 1 0 R>>\nstartxref\n'+q+'\n%%EOF';return new Blob([d],{type:'application/pdf'})}
+$('pdf').onclick=()=>{const L=[[16,'Aadam Seventh: LinkedIn results'],[0,'Prepared '+today()],[0,''],[12,'Results']];M.forEach(([k,n])=>{const p=past(k,7);L.push([0,n+': '+(p?val(p.last,k)+' ('+p.last.id+')':'unavailable')]);if(p)L.push([0,'    Change: '+RANGE.map(([d,t])=>{const c=past(k,d).ch;return t+' '+(c==null?'unavailable':(c>0?'+':'')+c)}).join(', ')])});L.push([0,''],[12,'Posts published']);const P=Object.values(posts).filter(p=>p.status==='posted').sort((a,b)=>a.date.localeCompare(b.date));P.length?P.forEach(p=>L.push([0,p.date+'  '+(p.title||'').slice(0,80)])):L.push([0,'None yet']);file('linkedin-report-'+today()+'.pdf',pdfDoc(L))};
+function drawSettings(){const s=settings||{},on=!s.paused;$('state').textContent=settings?(on?(s.standing?'Standing approval is on. Standard posts go out on time; manual posts wait for you.':'Draft mode. Nothing is posted until you approve it.'):'Paused. Nothing will be prepared or posted.')+' LinkedIn: '+(s.linkedin||'unavailable')+'.':'Settings are unavailable.';
+ const b1=el('button',{class:on?'':'main',onclick:()=>save('settings/main',{paused:on},b1,on?'Paused':'Resumed')},on?'Pause everything':'Resume'),b2=el('button',{onclick:()=>s.standing?save('settings/main',{standing:false},b2,'Standing approval removed'):$('dlg').showModal()},s.standing?'Remove standing approval':'Give standing approval');
+ $('ctl').replaceChildren(el('p',{class:'soft'},'The morning run reads these switches before it does anything.'),el('div',{class:'row'},b1,b2));
+ const R=(a,b,c)=>el('tr',{},el('td',{},a),el('td',{class:b?'':'na'},b||'Unavailable'),el('td',{class:'soft'},c||''));$('conn').replaceChildren(el('tr',{},el('th',{},'Service'),el('th',{},'State'),el('th',{},'Last checked')),R('LinkedIn',s.linkedin,s.linkedinChecked),R('LinkedIn sign-in expiry',s.linkedinExpiry,''),R('WordPress',s.wordpress,s.wordpressChecked),R('Morning run',s.morning,s.lastRun?'Last run '+s.lastRun:'Has not run yet'),R('Weekly report',s.weekly,s.lastWeekly?'Last report '+s.lastWeekly:'Has not run yet'))}
+$('dyes').onclick=async e=>{if(await save('settings/main',{standing:true,standingSince:new Date().toISOString()},e.target,'Standing approval given'))$('dlg').close()};$('dno').onclick=()=>$('dlg').close();
+drawMetrics();
+(async()=>{const c=window.claude;if(!c||!c.use){$('state').textContent='Saved posts and controls need this page open in Claude. The profile pack still works.';return}
+ c.use('downloads').then(d=>dl=d).catch(()=>{});try{db=await c.use('db')}catch(e){}
+ if(!db){$('state').textContent='Your saved posts could not be opened. Sign in to Claude and open this page again.';return}
+ const timer=setTimeout(()=>{$('state').textContent='This is taking longer than usual. Your posts are safe; try opening the page again.'},10000);
+ const sub=(n,f)=>db.collection(n).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})))},()=>say('Could not load '+n));
+ sub('posts',a=>{posts=Object.fromEntries(a.map(p=>[p.id,p]));drawPosts()});sub('metrics',a=>{metrics=a.sort((x,y)=>x.id.localeCompare(y.id));drawMetrics()});
+ sub('todo',a=>{todos=a.sort((x,y)=>(x.order||0)-(y.order||0));drawTodo()});sub('research',a=>{research=a.sort((x,y)=>(y.date||'').localeCompare(x.date||'')||(y.total||0)-(x.total||0)).slice(0,60);drawResearch()});
+ sub('days',a=>{days=a.sort((x,y)=>y.id.localeCompare(x.id));drawDays()});sub('settings',a=>{clearTimeout(timer);settings=a.find(x=>x.id==='main')||null;drawSettings()});
+})();
+</script>
+</body>
+</html>

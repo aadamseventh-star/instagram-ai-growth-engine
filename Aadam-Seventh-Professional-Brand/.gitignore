@@ -1,0 +1,13 @@
+# This repository is public: everything is ignored unless it is listed here.
+*
+!.gitignore
+!.env.example
+!README.md
+!CLAUDE.md
+!editorial-policy.md
+!automation-config.json
+!tools/
+!tools/*.py
+!tools/dashboard_template.html
+!tests/
+!tests/*.py

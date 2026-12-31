@@ -1,0 +1,68 @@
+{
+  "timezone": "Asia/Kolkata",
+  "starts": "2027-01-01",
+  "ends": "2027-06-30",
+  "mode": "draft",
+  "standing_approval": false,
+  "scheduled_tasks": [
+    {
+      "name": "LinkedIn morning desk",
+      "cron": "10 5 * * *",
+      "covers": [
+        "research 05:30",
+        "drafting 06:30",
+        "fact check 07:00",
+        "WordPress check 07:30",
+        "publishing hand-off",
+        "networking list 18:00",
+        "health check 22:00",
+        "SEO audit on the 1st",
+        "profile review on the 5th",
+        "comparison on the 15th",
+        "monthly report on the last day"
+      ]
+    },
+    {
+      "name": "LinkedIn weekly report",
+      "cron": "9 20 * * 0",
+      "covers": [
+        "weekly report Sunday 20:30",
+        "strategy review Monday 07:00"
+      ]
+    }
+  ],
+  "slots": {
+    "mon": "08:30",
+    "tue": "12:30",
+    "wed": "08:30",
+    "thu": "12:30",
+    "fri": "08:30",
+    "sat": "10:00",
+    "sun": "19:00"
+  },
+  "mix_percent": {
+    "Economics and research": 35,
+    "Business strategy and analytics": 20,
+    "Education and academic research": 15,
+    "Public policy and international relations": 10,
+    "Entrepreneurship and leadership": 10,
+    "Aaddlin's Academy": 10
+  },
+  "limits": {
+    "post_characters": 3000,
+    "hashtags": 3,
+    "link_reuse_days": 90,
+    "text_similarity": 0.5
+  },
+  "publishing": {
+    "route": "Zapier LinkedIn app (OAuth)",
+    "manual_only": [
+      "carousels",
+      "infographics",
+      "LinkedIn articles"
+    ]
+  },
+  "monthly_cost_inr": {
+    "new_subscriptions": 0
+  }
+}
