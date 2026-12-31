@@ -45,3 +45,16 @@ Stronger: expressive faces, colour as story, shorter, no logo, a looping end. We
 
 ## Voice takes and openings
 Take C was chosen on pitch measurements: it had the clearest drop toward the climax and lift at the end, which fits the story. Opening A (red umbrella) was chosen over B (tearful close-up) and C (whispering silhouettes); see `openings-compared.jpg`.
+
+## Voice change (second round)
+Four new voices were recorded on the same timing and checked by speech recognition. None were heard by the checker.
+
+| Voice | Result |
+|---|---|
+| **svara-tts, Malayalam female (recommended)** | Clearest on the script; native Malayalam model, Apache-2.0 licence. Best of two takes per phrase, lowered 1.4 semitones. "വരാന്ത" is slightly off in both takes |
+| Emma (multilingual) | Mostly clear; "കുട" often recognised as "കൂടെ". An American multilingual voice, so an accent is possible |
+| Ava (multilingual) | Misheard on "വരാന്ത" and one "മഴയാണ്" |
+| Meera (Piper) | Rejected: "ഓർമ്മ പോലുമില്ല" was not recognised |
+
+Final mix with svara: −13.9 LUFS, true peak −1.9 dBFS, silence before the revelation kept (1.25 s).
+Files: `final/voice-options/svara_subtitled.mp4`, `svara_clean.mp4`, `voiceover_svara.wav`.
