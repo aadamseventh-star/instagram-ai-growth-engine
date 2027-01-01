@@ -1,0 +1,17 @@
+{
+ "size": "1080x1920",
+ "codec": "h264",
+ "pix": "yuv420p",
+ "fps": "30/1",
+ "audio": "aac 48000 2ch",
+ "dur": 32.7,
+ "MB": 10.0,
+ "LUFS": -14.0,
+ "peak": -1.4,
+ "black": [],
+ "freeze": [],
+ "silence": [],
+ "vo_end": 32.18,
+ "wpm": 196,
+ "PASS": true
+}

@@ -25,8 +25,19 @@ def narrate(n,voice=None,tag=''):
             if c==' ': cur=None; continue
             if cur is None: cur=[i,i]; groups.append(cur)
             cur[1]=i
-        if len(groups)!=len(spoken): # espeak merged words: spread by length
-            a0,a1=st[1],e[-2]; L=np.array([len(w)+1 for w in spoken],float); c=np.concatenate([[0],np.cumsum(L)/L.sum()]); tm=[(a0+(a1-a0)*c[i],a0+(a1-a0)*c[i+1]) for i in range(len(spoken))]; print('  spread:',text)
+        if len(groups)!=len(spoken): # espeak merged words ("in the" -> one group): match by phoneme length, then split the group
+            iso=[max(1,len([c for c in K.tokenizer.phonemize(w.strip('.,?!'),'en-us') if c in vocab and c!=' '])) for w in spoken]; G=[g[1]-g[0]+1 for g in groups]; nw,ng=len(iso),len(G)
+            D=np.full((nw+1,ng+1),1e9);D[0,0]=0;bt={}
+            for x in range(1,nw+1):
+                for y in range(1,ng+1):
+                    for m in(1,2,3):
+                        if x-m>=0:
+                            q=D[x-m,y-1]+(sum(iso[x-m:x])-G[y-1])**2+.3*(m-1)
+                            if q<D[x,y]: D[x,y]=q;bt[x,y]=m
+            assert D[nw,ng]<1e8,text
+            tm=[];x,y=nw,ng
+            while x>0:
+                m=bt[x,y];a0,a1=st[groups[y-1][0]+1],e[groups[y-1][1]+1];c=np.concatenate([[0],np.cumsum(iso[x-m:x])/sum(iso[x-m:x])]);tm=[(a0+(a1-a0)*c[k],a0+(a1-a0)*c[k+1]) for k in range(m)]+tm;x-=m;y-=1
         else: tm=[(st[g[0]+1],e[g[1]+1]) for g in groups]
         # trim model padding
         x=np.abs(a); idx=np.where(x>.01)[0]; c0=max(0,idx[0]-360); c1=min(len(a),idx[-1]+1400); a=a[c0:c1].copy(); off=c0/24000
