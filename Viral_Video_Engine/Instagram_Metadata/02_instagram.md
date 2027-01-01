@@ -22,4 +22,4 @@ Which side is on duty for you right now, left or right?
 `Covers/02_cover.jpg` (the first frame)
 
 ## First comment
-Mine was the left one. Check yours and tell me: L or R?
+Check yours and tell me: L or R?

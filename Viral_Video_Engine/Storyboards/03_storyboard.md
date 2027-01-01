@@ -11,5 +11,5 @@
 | 12.9 | The left side of your brain steers both your right hand and your right foot. | Brain with the left side lit |
 | 16.5 | And it hates sending them opposite ways. So one of them gives in. | Driver holding two steering wheels, hand and foot, panicking |
 | 19.8 | Now try it with your left hand. | Left hand draws the 6, foot keeps going, smiling |
-| 22.1 | Easier, right? Different side, different driver. | Two brains halves, two calm drivers |
+| 22.1 | Easier, right? Different side, different driver. | Two halves of the brain, two calm drivers |
 | 24.8 | Now go and ruin somebody else's foot. | Figure sneaks up on a friend in a chair, foot returns to frame one |
