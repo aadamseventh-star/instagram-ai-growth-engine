@@ -27,7 +27,7 @@ def load(f):
     return np.frombuffer(subprocess.run(f'ffmpeg -v error -i {f} -f rawvideo -pix_fmt bgr24 -',shell=True,capture_output=True).stdout,np.uint8).reshape(-1,h,w,3)
 T0,T1=(float(sys.argv[2]),float(sys.argv[3])) if len(sys.argv)>3 else (0,DUR)
 ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','medium','-crf','14','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',sys.argv[1]],stdin=subprocess.PIPE)
-R=np.random.default_rng(7); M=R.random((46,6)); cache={}; grain=[cv2.GaussianBlur(R.standard_normal((H//2,W//2)).astype(np.float32),(0,0),.8) for _ in range(6)]
+R=np.random.default_rng(7); M=R.random((46,6)); cache={}; n_fix=''; grain=[cv2.GaussianBlur(R.standard_normal((H//2,W//2)).astype(np.float32),(0,0),.8) for _ in range(6)]
 dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
 def at(a,x):            # motion-compensated frame at fractional position
     x=min(max(x,0),len(a)-1); i=int(x); f=x-i
@@ -38,8 +38,8 @@ def at(a,x):            # motion-compensated frame at fractional position
 for n in range(int(round(T0*FPS)),int(round(T1*FPS))):
     t=n/FPS; s=[e for e in E if e[4]<=t+1e-6][-1]; nm,src,a0,a1,t0,t1,z0,z1,fx,fy=s
     if src not in cache: cache.clear(); cache[src]=load(src)
-        if 'n_softb' in src:   # hands drift into the bottom of this clip: keep the quiet shirt of the first frame there
-            a=cache[src].astype(np.float32); m=np.clip((np.arange(a.shape[1])/a.shape[1]-.625)/.05,0,1)[:,None,None]; cache[src]=np.stack([x*(1-m)+a[0]*m for x in a]).astype(np.uint8)
+    if 'n_softb' in src and n_fix!=src:   # hands drift into the bottom of this clip: keep the quiet shirt of the first frame there
+        n_fix=src; a=cache[src].astype(np.float32); m=np.clip((np.arange(a.shape[1])/a.shape[1]-.625)/.05,0,1)[:,None,None]; cache[src]=np.stack([x*(1-m)+a[0]*m for x in a]).astype(np.uint8)
     a=cache[src]; k=(t-t0)/(t1-t0); im=at(a,(a0+(a1-a0)*k)*24-(1 if a1<a0 else 0)); h,w=im.shape[:2]
     e=k*k*(3-2*k)*.5+k*.5; sc=max(W/w,H/h)*(z0+(z1-z0)*e)*1.003; ox=(w*sc-W)*fx; oy=(h*sc-H)*fy
     if nm in CAM:

@@ -3,7 +3,7 @@ import numpy as np, json, subprocess, sys
 from PIL import Image
 CY,HB=1400,340; caps=json.load(open('caps.json')); im=[np.asarray(Image.open(f'cp/{i:02d}.png').convert('RGBA')) for i in range(len(caps))]; HB=340
 nf=int(subprocess.run('ffprobe -v error -count_packets -show_entries stream=nb_read_packets -of csv=p=0 clean_v.mp4',shell=True,capture_output=True,text=True).stdout)
-ff=subprocess.Popen(['ffmpeg','-v','error','-y','-i','clean_v.mp4','-f','rawvideo','-pix_fmt','rgba','-s',f'1080x{HB}','-r','24','-i','-','-i','mix.wav','-filter_complex',f'[0:v][1:v]overlay=0:'if(between(t,46.7,50.6),960,1290)':eval=frame:format=auto:shortest=0,format=yuv420p[v]','-map','[v]','-map','2:a','-frames:v',str(nf),'-c:v','libx264','-preset','medium','-crf','18','-maxrate','14M','-bufsize','20M','-profile:v','high','-level','4.2','-g','60','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart',sys.argv[1]],stdin=subprocess.PIPE)
+ff=subprocess.Popen(['ffmpeg','-v','error','-y','-i','clean_v.mp4','-f','rawvideo','-pix_fmt','rgba','-s',f'1080x{HB}','-r','24','-i','-','-i','mix.wav','-filter_complex',"[0:v][1:v]overlay=0:'if(between(t,46.7,50.6),960,1290)':eval=frame:format=auto:shortest=0,format=yuv420p[v]",'-map','[v]','-map','2:a','-frames:v',str(nf),'-c:v','libx264','-preset','medium','-crf','18','-maxrate','14M','-bufsize','20M','-profile:v','high','-level','4.2','-g','60','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart',sys.argv[1]],stdin=subprocess.PIPE)
 blank=np.zeros((HB,1080,4),np.uint8).tobytes()
 for f in range(nf):
     t=f/24; o=blank
