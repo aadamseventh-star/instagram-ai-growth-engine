@@ -58,3 +58,17 @@ S={
  ("So you learned to walk. You moved out. You forgot to call.",.35,1.04),
  ("And a tiny part of you may never have left home.",.9,1.0)]),
 }
+
+S[6]=dict(voice='af_heart',lines=[
+ ("They drilled a hole in her bucket, so her village would never get water.",.35,1.10),
+ ("The king had walled off the river. One bucket a day. That was his rule.",.30,1.10),
+ ("So every morning, she filled it up and carried it home.",.20,1.10),
+ ("And every evening, it was empty.",.50,1.02),
+ ("The guards laughed. Her own village told her to give up.",.40,1.10),
+ ("But she'd noticed something. Where the bucket dripped, something was growing.",.40,1.08),
+ ("So she dropped seeds. Right along the wall.",.35,1.06),
+ ("A hundred days. Two hundred. Three hundred.",.40,1.06),
+ ("Then the guards looked down, and ran for their axes.",.30,1.12),
+ ("They cut down every single tree.",.55,1.04),
+ ("But they forgot about the roots.",1.50,1.00),
+ ("That night, the river followed her home.",.9,1.00)])
