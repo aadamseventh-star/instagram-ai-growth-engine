@@ -24,7 +24,8 @@
    "videoId": "gG45OGgs4Nk",
    "state": "published",
    "time": "2027-01-02T10:30+05:30",
-   "publishedAt": "2027-01-02T05:00:17Z"
+   "publishedAt": "2027-01-02T05:00:17Z",
+   "firstComment": "UgzlO3yg3CQxCyGf3qJ4AaABAg"
   },
   "instagram": {
    "tool": "vidIQ",
@@ -57,7 +58,10 @@
  "02": {
   "vidiqUploadId": "1d178406-d139-4ebc-b65f-06b0be35d741",
   "youtube": {
-   "state": "blocked: daily upload limit, retry after 13:30 IST"
+   "state": "scheduled",
+   "videoId": "2HwZKd_OozM",
+   "url": "https://youtube.com/shorts/2HwZKd_OozM",
+   "publishAt": "2027-01-02T15:15:00+05:30"
   },
   "instagram": {
    "postId": "6f55e50e-790e-4693-b88c-77a9814ca14f",
@@ -72,7 +76,10 @@
  "04": {
   "vidiqUploadId": "4c3e1bfb-cdf2-49ba-9196-b3e7213023bb",
   "youtube": {
-   "state": "waiting for upload limit, after 13:30 IST"
+   "state": "scheduled",
+   "videoId": "xUA45oXBbDg",
+   "url": "https://youtube.com/shorts/xUA45oXBbDg",
+   "publishAt": "2027-01-02T14:30:00+05:30"
   },
   "instagram": {
    "postId": "7d4c60e2-e464-40cb-9c06-f653bc0826f6",
@@ -93,10 +100,12 @@
    "mediaId": "17933155596449819"
   },
   "youtube": {
-   "state": "blocked until 13:30 IST by the Zapier and vidIQ daily upload limits",
-   "requested": "12:30 IST",
-   "planned": "about 13:35 IST",
-   "vidiqDraftPostId": "993d22b6-a224-4ab2-9753-bda3742594be"
+   "state": "published",
+   "videoId": "AhJovDA0WE8",
+   "url": "https://youtube.com/shorts/AhJovDA0WE8",
+   "publishedAt": "2027-01-02T08:02:01Z",
+   "firstComment": "Ugx7bEchv9iBSAMySJ94AaABAg",
+   "unusedVidiqDraft": "993d22b6-a224-4ab2-9753-bda3742594be (do not publish: duplicate)"
   }
  }
 }
