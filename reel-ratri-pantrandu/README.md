@@ -29,5 +29,6 @@ Parallels in real life, not a retelling: [a woman who resumed study after marria
 - Pictures: painted with FLUX.2 klein 4B, animated with Wan2.2 TI2V 5B Turbo, decoded with taew2_2, all run locally for free. `project/gen` holds the prompts; model weights are not included.
 - Voices: native Malayalam ElevenLabs voices through vidIQ (Manikandan, Abhilash, Samitha). AI voices.
 - Music and sounds: written in `project/score.py`, no samples.
+- Checks: 1637 frames, no black or frozen sections detected, -14.4 LUFS, peak -1.7 dBFS.
 - Malayalam speech recognition returned all 14 lines matching the script, small spelling differences aside. Not heard by a person yet.
 - Instagram asks for an AI label on realistic AI-made content; adding it is recommended.
