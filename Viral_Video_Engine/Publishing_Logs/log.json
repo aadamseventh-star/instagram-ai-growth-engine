@@ -22,8 +22,9 @@
   "youtube": {
    "tool": "Zapier",
    "videoId": "gG45OGgs4Nk",
-   "state": "scheduled",
-   "time": "2027-01-02T10:30+05:30"
+   "state": "published",
+   "time": "2027-01-02T10:30+05:30",
+   "publishedAt": "2027-01-02T05:00:17Z"
   },
   "instagram": {
    "tool": "vidIQ",
@@ -89,8 +90,10 @@
    "mediaId": "17933155596449819"
   },
   "youtube": {
-   "state": "blocked until the 13:30 IST upload-limit reset",
-   "planned": "2027-01-02T15:15:00+05:30"
+   "state": "blocked until 13:30 IST by the Zapier and vidIQ daily upload limits",
+   "requested": "12:30 IST",
+   "planned": "about 13:35 IST",
+   "vidiqDraftPostId": "993d22b6-a224-4ab2-9753-bda3742594be"
   }
  }
 }
