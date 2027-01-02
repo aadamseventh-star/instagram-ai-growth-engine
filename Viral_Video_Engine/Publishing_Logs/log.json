@@ -31,8 +31,11 @@
    "postId": "65f86aa2-bd62-4ab0-8732-ef43420b4b8b",
    "time": "2027-01-02T11:30+05:30",
    "note": "moved from 10:30: an existing post occupies exactly 10:30",
-   "state": "scheduled",
-   "publicationId": "237c9107-6a91-41cf-8c99-eab602bb074b"
+   "state": "published",
+   "publicationId": "237c9107-6a91-41cf-8c99-eab602bb074b",
+   "url": "https://www.instagram.com/reel/Dhrry8EyI_p/",
+   "mediaId": "18169490431500964",
+   "publishedAt": "2027-01-02T06:00:59Z"
   }
  },
  "05": {
