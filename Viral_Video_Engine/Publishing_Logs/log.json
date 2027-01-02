@@ -44,24 +44,29 @@
    "tool": "vidIQ",
    "postId": "cb03550f-7707-43aa-a4c5-00fc9b707c36",
    "publicationId": "538ebae9-f22f-4a33-9f02-1a8c5e0bc640",
-   "state": "scheduled",
-   "time": "2027-01-02T18:30+05:30"
+   "state": "published",
+   "time": "2027-01-02T18:30+05:30",
+   "url": "https://www.instagram.com/reel/Dhsb-ucglHl/",
+   "mediaId": "18112060580199539"
   },
   "uploadId": "57f6fc8a-9d70-4ae5-8221-e832d293828b",
   "youtube": {
    "tool": "Zapier",
    "videoId": "KoGxhCxCo1A",
-   "state": "scheduled",
-   "time": "2027-01-02T18:30+05:30"
+   "state": "published",
+   "time": "2027-01-02T18:30+05:30",
+   "publishedAt": "2027-01-02T13:00:26Z",
+   "url": "https://youtube.com/shorts/KoGxhCxCo1A"
   }
  },
  "02": {
   "vidiqUploadId": "1d178406-d139-4ebc-b65f-06b0be35d741",
   "youtube": {
-   "state": "scheduled",
+   "state": "published",
    "videoId": "2HwZKd_OozM",
    "url": "https://youtube.com/shorts/2HwZKd_OozM",
-   "publishAt": "2027-01-02T15:15:00+05:30"
+   "publishAt": "2027-01-02T15:15:00+05:30",
+   "firstComment": "UgzWOLBgsUveMfp3Jyl4AaABAg"
   },
   "instagram": {
    "postId": "6f55e50e-790e-4693-b88c-77a9814ca14f",
@@ -76,16 +81,19 @@
  "04": {
   "vidiqUploadId": "4c3e1bfb-cdf2-49ba-9196-b3e7213023bb",
   "youtube": {
-   "state": "scheduled",
+   "state": "published",
    "videoId": "xUA45oXBbDg",
    "url": "https://youtube.com/shorts/xUA45oXBbDg",
-   "publishAt": "2027-01-02T14:30:00+05:30"
+   "publishAt": "2027-01-02T14:30:00+05:30",
+   "firstComment": "Ugxqjgq2CtDtCwmog4N4AaABAg"
   },
   "instagram": {
    "postId": "7d4c60e2-e464-40cb-9c06-f653bc0826f6",
    "publicationId": "a63c51dc-1565-46e0-b086-b2ee122cb6a1",
-   "state": "scheduled",
-   "time": "2027-01-02T14:30+05:30"
+   "state": "published",
+   "time": "2027-01-02T14:30+05:30",
+   "url": "https://www.instagram.com/reel/DhsAbx5K_ju/",
+   "mediaId": "17999014823851707"
   }
  },
  "06": {
