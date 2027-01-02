@@ -1,0 +1,5 @@
+// cover: frame of the gate shot + title
+import {createRequire} from 'module';import fs from 'fs';const require=createRequire('/opt/node22/lib/node_modules/');const {chromium}=require('playwright');const d=new URL('.',import.meta.url).pathname;
+const u=f=>fs.readFileSync(d+f).toString('base64');const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});
+await p.setContent(`<style>@font-face{font-family:M;src:url(data:font/ttf;base64,${u('../fonts/f2.ttf')})}body{margin:0;background:#000}img{position:absolute;width:1116px;left:-18px;top:-8px}#g{position:absolute;inset:0;background:linear-gradient(transparent 58%,rgba(6,10,26,.8) 82%,rgba(4,6,18,.92))}#h{position:absolute;top:1330px;width:1080px;text-align:center;text-shadow:0 4px 26px rgba(0,0,0,.95),0 2px 4px #000;color:#fff3e2;font:74px/1.25 M}#h b{display:block;font:118px/1.3 M;white-space:nowrap;color:#ffd98c}</style><img src="data:image/png;base64,${u('../gen/still/ear2_5.png')}"><div id=g></div><div id=h lang=ml><b>രാത്രി പന്ത്രണ്ടിന്</b>ആ വാതിലിനപ്പുറം ആരാണ്?</div>`);
+await p.waitForTimeout(400);await p.screenshot({path:d+'cover.jpg',type:'jpeg',quality:93});await b.close();
