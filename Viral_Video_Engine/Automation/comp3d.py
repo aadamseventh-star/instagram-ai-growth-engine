@@ -6,6 +6,7 @@ def satm(s,k,o):
 GR=satm(1.28,1.07,-.03)
 def frame(c,d,t,nf,pct=100):
     i=min(nf-1,max(0,int(round(t*FPS))));p=f'{d}/{i:05d}.jpg'
+    if not os.path.exists(p) and i: p=f'{d}/{i-1:05d}.jpg'
     if not os.path.exists(p): c.clear(col('#7FA9BF'));return
     im=skia.Image.MakeFromEncoded(skia.Data.MakeFromFileName(p));q=skia.Paint(ColorFilter=GR);c.drawImageRect(im,skia.Rect.MakeWH(W,H),skia.SamplingOptions(skia.CubicResampler.Mitchell()),q)
 def tag(c,s,x,y,t,a,b,size=62,bg='#101426',fg='#FFFFFF',rot=0):
