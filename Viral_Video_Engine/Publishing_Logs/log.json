@@ -49,5 +49,29 @@
    "state": "scheduled",
    "time": "2027-01-02T18:30+05:30"
   }
+ },
+ "02": {
+  "vidiqUploadId": "1d178406-d139-4ebc-b65f-06b0be35d741",
+  "youtube": {
+   "state": "blocked: daily upload limit, retry after 13:30 IST"
+  },
+  "instagram": {
+   "postId": "6f55e50e-790e-4693-b88c-77a9814ca14f",
+   "publicationId": "0897f8ad-1c90-483d-9504-4c2e56676695",
+   "state": "scheduled",
+   "time": "2027-01-02T06:30+05:30"
+  }
+ },
+ "04": {
+  "vidiqUploadId": "4c3e1bfb-cdf2-49ba-9196-b3e7213023bb",
+  "youtube": {
+   "state": "waiting for upload limit, after 13:30 IST"
+  },
+  "instagram": {
+   "postId": "7d4c60e2-e464-40cb-9c06-f653bc0826f6",
+   "publicationId": "a63c51dc-1565-46e0-b086-b2ee122cb6a1",
+   "state": "scheduled",
+   "time": "2027-01-02T14:30+05:30"
+  }
  }
 }

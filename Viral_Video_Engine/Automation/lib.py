@@ -147,7 +147,7 @@ def mix(n,dur,sfx,mus,mus_g=.16,out=None):
 def finish(n,video,audio,dur):
     o=f'{ROOT}/Final_Videos/{n:02d}_Viral_Video.mp4'
     r=subprocess.run(['ffmpeg','-hide_banner','-i',audio,'-af','loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json','-f','null','-'],capture_output=True,text=True).stderr
-    j=json.loads(r[r.rindex('{'):]); af=f"loudnorm=I=-14:TP=-1.5:LRA=9:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
+    j=json.loads(r[r.rindex('{'):]); af=f"loudnorm=I=-14:TP=-1.5:LRA=9:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,aresample=192000,alimiter=limit=0.78:attack=3:release=60:level=disabled"
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',video,'-i',audio,'-map','0:v','-map','1:a','-c:v','copy','-af',af,'-ar','48000','-c:a','aac','-b:a','192k','-t',f'{dur:.3f}','-movflags','+faststart',o],check=True); return o
 def render_parallel(script,n,frames,procs=4):
     """Runs `python script --part a b out` in parallel and concatenates."""
