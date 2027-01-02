@@ -58,8 +58,11 @@
   "instagram": {
    "postId": "6f55e50e-790e-4693-b88c-77a9814ca14f",
    "publicationId": "0897f8ad-1c90-483d-9504-4c2e56676695",
-   "state": "scheduled",
-   "time": "2027-01-02T06:30+05:30"
+   "state": "published",
+   "time": "2027-01-02T06:30+05:30",
+   "url": "https://www.instagram.com/reel/DhrJxcihF4R/",
+   "mediaId": "17959618293083067",
+   "publishedAt": "2027-01-02T01:03:50Z"
   }
  },
  "04": {
@@ -73,5 +76,8 @@
    "state": "scheduled",
    "time": "2027-01-02T14:30+05:30"
   }
+ },
+ "06": {
+  "state": "rendering; not scheduled, user asked only for the video to be made"
  }
 }
